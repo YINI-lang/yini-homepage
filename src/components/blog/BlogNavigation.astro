@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { blogCategoryPath, getBlogCategories } from '../../lib/blog'
+
+interface Props {
+    posts: CollectionEntry<'blog'>[]
+}
+const { posts } = Astro.props
+const links = [
+    { href: '/blog/', label: 'All articles' },
+    ...getBlogCategories(posts).map(({ id, label, count }) => ({
+        href: blogCategoryPath(id),
+        label: `${label} (${count})`,
+    })),
+    { href: '/blog/tags/', label: 'Tags' },
+]
+const currentPath = Astro.url.pathname.replace(/\/$/, '')
+---
+
+<nav
+    aria-label="Blog navigation"
+    class="not-prose my-6 border-y border-slate-200 py-4"
+>
+    <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-3 p-0">
+        {
+            links.map(({ href, label }) => (
+                <li>
+                    <a
+                        href={href}
+                        aria-current={
+                            currentPath === href.replace(/\/$/, '')
+                                ? 'page'
+                                : undefined
+                        }
+                    >
+                        {label}
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</nav>

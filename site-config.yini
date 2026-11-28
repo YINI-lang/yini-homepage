@@ -217,6 +217,10 @@
                 url = '/info/about-yini'
                 title = "Who's behind YINI" // Double quotes used due to ' in the string.
 
+            ^^^^ blog
+                url = '/blog/'
+                title = 'Articles, tutorials, and YINI project updates.'
+
             ^^^^ assets
                 url = '/info/assets'
                 title = "Logos & Assets"

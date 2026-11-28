@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import BlogTags from '../components/blog/BlogTags.astro'
+import { blogCategoryPath, blogPostPath, formatBlogDate } from '../lib/blog'
+import { blogCategoryLabels } from '../lib/blog-categories'
+import BaseLayout from './BaseLayout.astro'
+
+interface Props {
+    post: CollectionEntry<'blog'>
+}
+const {
+    post: { data },
+} = Astro.props
+const canonical = new URL(blogPostPath(data.slug), Astro.site).href
+---
+
+<BaseLayout
+    headTitle={data.title}
+    headDescription={data.description}
+    headCanonicalUrl={canonical}
+    headSocialTitle={data.title}
+    headSocialDescription={data.description}
+    headSocialUrl={canonical}
+>
+    <a href="/blog/">← Back to Blog</a>
+    <h1>{data.title}</h1>
+    <p>{data.description}</p>
+    <p class="text-sm">
+        By {data.author} · <time datetime={data.pubDate}
+            >{formatBlogDate(data.pubDate)}</time
+        >
+        {
+            data.updatedDate && (
+                <>
+                    {' '}
+                    · Updated{' '}
+                    <time datetime={data.updatedDate}>
+                        {formatBlogDate(data.updatedDate)}
+                    </time>
+                </>
+            )
+        }
+    </p>
+    <p class="text-sm">
+        <a href={blogCategoryPath(data.category)}
+            >{blogCategoryLabels[data.category]}</a
+        >
+    </p>
+    <BlogTags tags={data.tags} />
+    <slot />
+</BaseLayout>

@@ -54,6 +54,9 @@ const {
     headDescription,
     headRobots,
     headCanonicalUrl,
+    headSocialTitle,
+    headSocialDescription,
+    headSocialUrl,
     headNoindexForNonEmptyCodeParam = false,
     fullBleedClass = '',
 } = Astro.props
@@ -123,20 +126,29 @@ const isExamplesPage =
 
         <meta
             property="og:title"
-            content="YINI — A Modern, Human-Friendly Configuration Format"
+            content={headSocialTitle ??
+                'YINI — A Modern, Human-Friendly Configuration Format'}
         />
         <meta
             property="og:description"
-            content="Simple like INI. Structured like JSON. Predictable like Python."
+            content={headSocialDescription ??
+                'Simple like INI. Structured like JSON. Predictable like Python.'}
         />
-        <meta property="og:url" content="https://yini-lang.org" />
+        <meta
+            property="og:url"
+            content={headSocialUrl ?? 'https://yini-lang.org'}
+        />
         <meta property="og:image" content="https://yini-lang.org/og-card.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="YINI — A Modern Config Format" />
+        <meta
+            name="twitter:title"
+            content={headSocialTitle ?? 'YINI — A Modern Config Format'}
+        />
         <meta
             name="twitter:description"
-            content="Fast, readable, predictable. Try YINI today."
+            content={headSocialDescription ??
+                'Fast, readable, predictable. Try YINI today.'}
         />
         <meta
             name="twitter:image"
@@ -548,6 +560,14 @@ const isExamplesPage =
                                         class="sidebar-link"
                                     >
                                         About YINI
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href={CONFIG.siteLinks.navMenu.metaInfo.blog.url}
+                                        class="sidebar-link"
+                                    >
+                                        Blog
                                     </a>
                                 </li>
                             </ul>

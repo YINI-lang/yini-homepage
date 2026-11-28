@@ -1,0 +1,56 @@
+---
+import BlogPostList from '../../components/blog/BlogPostList.astro'
+import BlogTags from '../../components/blog/BlogTags.astro'
+import BlogListingLayout from '../../layouts/BlogListingLayout.astro'
+import {
+    blogCategoryPath,
+    blogPostPath,
+    formatBlogDate,
+    getPublishedPosts,
+} from '../../lib/blog'
+import { blogCategoryLabels } from '../../lib/blog-categories'
+
+const posts = await getPublishedPosts()
+const featured = posts.find(({ data }) => data.featured)
+const title = 'YINI Blog'
+const description =
+    'Articles, tutorials, and project updates from the YINI project.'
+---
+
+<BlogListingLayout title={title} description={description} posts={posts}>
+    {
+        featured && (
+            <section
+                aria-labelledby="featured-heading"
+                class="my-8 rounded-lg border border-slate-200 p-6"
+            >
+                <h2 id="featured-heading" class="mt-0">
+                    Featured article
+                </h2>
+                <h3>
+                    <a href={blogPostPath(featured.data.slug)}>
+                        {featured.data.title}
+                    </a>
+                </h3>
+                <p class="text-sm">
+                    <time datetime={featured.data.pubDate}>
+                        {formatBlogDate(featured.data.pubDate)}
+                    </time>
+                    {' · '}
+                    <a href={blogCategoryPath(featured.data.category)}>
+                        {blogCategoryLabels[featured.data.category]}
+                    </a>
+                </p>
+                <p>{featured.data.description}</p>
+                <BlogTags tags={featured.data.tags} />
+            </section>
+        )
+    }
+    {
+        posts.length > 0 ? (
+            <BlogPostList posts={posts} />
+        ) : (
+            <p>No articles have been published yet.</p>
+        )
+    }
+</BlogListingLayout>
