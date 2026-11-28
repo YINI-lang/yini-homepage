@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
+import { blogCategoryIds, blogCategoryLabels } from './blog-categories'
 
 // Share the publication date across all routes in this build process.
 const publicationDate = new Date().toISOString().slice(0, 10)
@@ -43,6 +44,36 @@ export async function getPublishedPosts(today = publicationDate) {
 
 export function blogPostPath(slug: string) {
     return `/blog/${slug}/`
+}
+
+export function blogCategoryPath(category: string) {
+    return `/blog/category/${category}/`
+}
+
+export function blogTagPath(tag: string) {
+    return `/blog/tags/${tag}/`
+}
+
+export function getBlogCategories(posts: CollectionEntry<'blog'>[]) {
+    return blogCategoryIds
+        .map((id) => ({
+            id,
+            label: blogCategoryLabels[id],
+            count: posts.filter(({ data }) => data.category === id).length,
+        }))
+        .filter(({ count }) => count > 0)
+}
+
+export function getBlogTags(posts: CollectionEntry<'blog'>[]) {
+    const counts = new Map<string, number>()
+    for (const { data } of posts) {
+        for (const tag of data.tags) {
+            counts.set(tag, (counts.get(tag) ?? 0) + 1)
+        }
+    }
+    return Array.from(counts, ([id, count]) => ({ id, count })).sort((a, b) =>
+        a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
+    )
 }
 
 export function formatBlogDate(date: string) {

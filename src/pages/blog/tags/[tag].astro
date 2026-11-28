@@ -1,0 +1,24 @@
+---
+import BlogPostList from '../../../components/blog/BlogPostList.astro'
+import BlogListingLayout from '../../../layouts/BlogListingLayout.astro'
+import { getBlogTags, getPublishedPosts } from '../../../lib/blog'
+
+export async function getStaticPaths() {
+    const posts = await getPublishedPosts()
+    return getBlogTags(posts).map(({ id }) => ({
+        params: { tag: id },
+        props: { posts, tag: id },
+    }))
+}
+
+const { posts, tag } = Astro.props
+const articles = posts.filter(({ data }) => data.tags.includes(tag))
+---
+
+<BlogListingLayout
+    title={`Articles tagged “${tag}”`}
+    description={`YINI blog articles about ${tag}.`}
+    posts={posts}
+>
+    <BlogPostList posts={articles} />
+</BlogListingLayout>

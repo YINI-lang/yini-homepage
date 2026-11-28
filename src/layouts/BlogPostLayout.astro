@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { blogPostPath, formatBlogDate } from '../lib/blog'
+import BlogTags from '../components/blog/BlogTags.astro'
+import { blogCategoryPath, blogPostPath, formatBlogDate } from '../lib/blog'
 import { blogCategoryLabels } from '../lib/blog-categories'
 import BaseLayout from './BaseLayout.astro'
 
@@ -40,11 +41,11 @@ const canonical = new URL(blogPostPath(data.slug), Astro.site).href
             )
         }
     </p>
-    <p class="text-sm">{blogCategoryLabels[data.category]}</p>
-    {
-        data.tags.length > 0 && (
-            <p class="text-sm">Tags: {data.tags.join(', ')}</p>
-        )
-    }
+    <p class="text-sm">
+        <a href={blogCategoryPath(data.category)}
+            >{blogCategoryLabels[data.category]}</a
+        >
+    </p>
+    <BlogTags tags={data.tags} />
     <slot />
 </BaseLayout>

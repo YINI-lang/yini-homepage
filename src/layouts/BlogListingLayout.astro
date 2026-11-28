@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import BlogNavigation from '../components/blog/BlogNavigation.astro'
+import BaseLayout from './BaseLayout.astro'
+
+interface Props {
+    title: string
+    description: string
+    posts: CollectionEntry<'blog'>[]
+}
+const { title, description, posts } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+---
+
+<BaseLayout
+    headTitle={title}
+    headDescription={description}
+    headCanonicalUrl={canonical}
+    headSocialTitle={title}
+    headSocialDescription={description}
+    headSocialUrl={canonical}
+>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <BlogNavigation posts={posts} />
+    <slot />
+</BaseLayout>

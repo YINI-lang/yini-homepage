@@ -5,6 +5,7 @@ slug: 'draft-example'
 pubDate: '2026-11-28'
 category: 'project-updates'
 tags: []
+featured: true
 draft: true
 ---
 

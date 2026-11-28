@@ -15,6 +15,23 @@ Choose one category from `start-learning`, `understanding-yini`, `engineering`,
 or `project-updates`. You can add tags using lowercase words separated by
 hyphens. Use each tag once. The author defaults to `YINI Project`.
 
+Published articles appear on their category page and on each of their tag
+pages. Readers can use the category links above the blog list or open
+`/blog/tags/` to find a topic. Only categories and tags with published
+articles get their own pages. Drafts and future articles do not affect the
+links or counts.
+
+Set `featured: true` to highlight an article on the blog index. If several
+published articles have this flag, the newest one is shown. Articles with
+the same date are ordered by slug. The featured article also stays in the
+regular list. Set the flag to false to remove it from consideration.
+
+The second example, `2026-11-28-browsing-the-yini-blog.md`, is published and
+featured. It shows one category and two tags. You can copy its metadata when
+writing another article, then change its slug and dates and set `draft: true`
+while working. Set `featured: false` unless you want the new article to be
+considered for the featured slot.
+
 Write dates in quotes, such as `pubDate: '2026-11-28'`. The filename date must
 match `pubDate`. For a significant edit, add `updatedDate` with that date.
 It must be on or after the original publication date.

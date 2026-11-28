@@ -1,0 +1,23 @@
+---
+import { blogTagPath } from '../../lib/blog'
+
+interface Props {
+    tags: string[]
+}
+const { tags } = Astro.props
+---
+
+{
+    tags.length > 0 && (
+        <ul
+            aria-label="Article tags"
+            class="flex list-none flex-wrap gap-x-4 gap-y-2 pl-0 text-sm"
+        >
+            {tags.map((tag) => (
+                <li>
+                    <a href={blogTagPath(tag)}>{tag}</a>
+                </li>
+            ))}
+        </ul>
+    )
+}

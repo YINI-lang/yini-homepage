@@ -1,0 +1,27 @@
+---
+import BlogListingLayout from '../../../layouts/BlogListingLayout.astro'
+import { blogTagPath, getBlogTags, getPublishedPosts } from '../../../lib/blog'
+
+const posts = await getPublishedPosts()
+const tags = getBlogTags(posts)
+---
+
+<BlogListingLayout
+    title="Blog tags"
+    description="Browse YINI blog articles by topic."
+    posts={posts}
+>
+    {
+        tags.length > 0 ? (
+            <ul>
+                {tags.map(({ id, count }) => (
+                    <li>
+                        <a href={blogTagPath(id)}>{id}</a> ({count})
+                    </li>
+                ))}
+            </ul>
+        ) : (
+            <p>No tags are available yet.</p>
+        )
+    }
+</BlogListingLayout>

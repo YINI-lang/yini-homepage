@@ -1,0 +1,24 @@
+---
+import BlogPostList from '../../../components/blog/BlogPostList.astro'
+import BlogListingLayout from '../../../layouts/BlogListingLayout.astro'
+import { getBlogCategories, getPublishedPosts } from '../../../lib/blog'
+
+export async function getStaticPaths() {
+    const posts = await getPublishedPosts()
+    return getBlogCategories(posts).map(({ id, label }) => ({
+        params: { category: id },
+        props: { posts, category: id, title: label },
+    }))
+}
+
+const { posts, category, title } = Astro.props
+const articles = posts.filter(({ data }) => data.category === category)
+const description =
+    category === 'project-updates'
+        ? 'News and announcements from the YINI project.'
+        : `YINI blog articles in ${title}.`
+---
+
+<BlogListingLayout title={title} description={description} posts={posts}>
+    <BlogPostList posts={articles} />
+</BlogListingLayout>
