@@ -144,6 +144,12 @@ export default function Header({ isProd }: HeaderProps) {
                     className={cssClasses}>
                     Specification
                 </a>
+                <a
+                    href={CONFIG.siteLinks.navMenu.metaInfo.blog.url}
+                    title={CONFIG.siteLinks.navMenu.metaInfo.blog.title}
+                    className={cssClasses}>
+                    Blog
+                </a>
             </>
         )
     }
@@ -500,8 +506,6 @@ export default function Header({ isProd }: HeaderProps) {
                                 YINI Project on GitHub ↗
                             </a>
                         </li>
-                    </ul>
-                    <ul className="space-y-2 pl-4">
                         <li>
                             <a
                                 href={
@@ -509,6 +513,15 @@ export default function Header({ isProd }: HeaderProps) {
                                 }
                                 className={cssClasses}>
                                 About YINI
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href={
+                                    CONFIG.siteLinks.navMenu.metaInfo.blog.url
+                                }
+                                className={cssClasses}>
+                                Blog
                             </a>
                         </li>
                     </ul>

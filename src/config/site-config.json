@@ -168,6 +168,10 @@
                     "url": "/info/about-yini",
                     "title": "Who's behind YINI"
                 },
+                "blog": {
+                    "url": "/blog/",
+                    "title": "Articles, tutorials, and YINI project updates."
+                },
                 "assets": {
                     "url": "/info/assets",
                     "title": "Logos & Assets"

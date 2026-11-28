@@ -1,0 +1,30 @@
+---
+import BlogPostList from '../../components/blog/BlogPostList.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { getPublishedPosts } from '../../lib/blog'
+
+const posts = await getPublishedPosts()
+const title = 'YINI Blog'
+const description =
+    'Articles, tutorials, and project updates from the YINI project.'
+const canonical = new URL('/blog/', Astro.site).href
+---
+
+<BaseLayout
+    headTitle={title}
+    headDescription={description}
+    headCanonicalUrl={canonical}
+    headSocialTitle={title}
+    headSocialDescription={description}
+    headSocialUrl={canonical}
+>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    {
+        posts.length > 0 ? (
+            <BlogPostList posts={posts} />
+        ) : (
+            <p>No articles have been published yet.</p>
+        )
+    }
+</BaseLayout>
