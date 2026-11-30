@@ -521,7 +521,7 @@ export default function Header({ isProd }: HeaderProps) {
                                     CONFIG.siteLinks.navMenu.metaInfo.blog.url
                                 }
                                 className={cssClasses}>
-                                Blog
+                                YINI Blog & Articles
                             </a>
                         </li>
                     </ul>

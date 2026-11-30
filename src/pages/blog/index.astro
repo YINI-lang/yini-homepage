@@ -12,7 +12,7 @@ import { blogCategoryLabels } from '../../lib/blog-categories'
 
 const posts = await getPublishedPosts()
 const featured = posts.find(({ data }) => data.featured)
-const title = 'YINI Blog'
+const title = 'YINI Blog & Articles'
 const description =
     'Articles, tutorials, and project updates from the YINI project.'
 ---
@@ -22,8 +22,7 @@ const description =
         featured && (
             <section
                 aria-labelledby="featured-heading"
-                class="my-8 rounded-lg border border-slate-200 p-6"
-            >
+                class="my-8 rounded-lg border border-slate-200 p-6">
                 <h2 id="featured-heading" class="mt-0">
                     Featured article
                 </h2>
