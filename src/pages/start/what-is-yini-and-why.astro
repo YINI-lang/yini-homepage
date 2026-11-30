@@ -1,8 +1,12 @@
 ---
 // import GitHubSocialProof from '../../components/GitHubSocialProof.astro'
+import BlogPostHighlights from '../../components/blog/BlogPostHighlights'
 import CollapsibleSection from '../../components/CollapsibleSection.astro'
 import CONFIG from '../../config/conf'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import { getBlogHighlights } from '../../lib/blog-highlights'
+
+const { explore } = await getBlogHighlights()
 
 /*
     NOTE: This page is intended for very first time users:
@@ -658,6 +662,14 @@ maxBodyKb = 512`}</code></pre>
                 >.
             </p>
         </section>
+
+        <hr />
+
+        <BlogPostHighlights
+            variant="explore"
+            initialPosts={explore}
+            client:load
+        />
 
         <hr />
 

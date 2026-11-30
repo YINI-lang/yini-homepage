@@ -9,7 +9,8 @@ const reservedSlugs = new Set(['category', 'tags', 'archive', 'page'])
 const blog = defineCollection({
     loader: glob({
         base: './src/content/blog',
-        pattern: '**/*.md',
+        // Exclude local working drafts before parsing, including in dev mode.
+        pattern: '**/!(*.local).md',
         generateId: ({ entry }) => entry,
     }),
     schema: z

@@ -1,12 +1,16 @@
 ---
 // src/pages/index.astro
+import BlogPostHighlights from '../components/blog/BlogPostHighlights'
 import CollapsibleSection from '../components/CollapsibleSection.astro'
 import DivStatusBadges from '../components/DivStatusBadges.astro'
 // import GitHubSocialProof from '../components/GitHubSocialProof.astro'
 import { RandomHeadlineH1 } from '../components/RandomHeadline'
 import CONFIG from '../config/conf'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { getBlogHighlights } from '../lib/blog-highlights'
 import { getDayOfMonth } from '../utils/date'
+
+const { latest } = await getBlogHighlights()
 
 /*
     NOTE: This page is the main front door to the project.
@@ -1038,6 +1042,14 @@ title = "MyApp"</code></pre>
                 </li>
             </ul>
         </section>
+
+        <hr />
+
+        <BlogPostHighlights
+            variant="latest"
+            initialPosts={latest}
+            client:load
+        />
 
         <!-- <section>
         <hr />
