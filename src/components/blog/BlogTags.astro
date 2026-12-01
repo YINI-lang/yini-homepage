@@ -2,22 +2,82 @@
 import { blogTagPath } from '../../lib/blog'
 
 interface Props {
-    tags: string[]
+    tags: (string | { id: string; count: number })[]
+    label?: string
 }
-const { tags } = Astro.props
+const { tags, label = 'Article tags' } = Astro.props
 ---
 
 {
     tags.length > 0 && (
-        <ul
-            aria-label="Article tags"
-            class="flex list-none flex-wrap gap-x-4 gap-y-2 pl-0 text-sm"
-        >
-            {tags.map((tag) => (
-                <li>
-                    <a href={blogTagPath(tag)}>{tag}</a>
-                </li>
-            ))}
+        <ul aria-label={label} role="list" class="blog-tags not-prose">
+            {tags.map((tag) => {
+                const { id, count } =
+                    typeof tag === 'string' ? { id: tag, count: null } : tag
+
+                return (
+                    <li>
+                        <a class="blog-tag" href={blogTagPath(id)}>
+                            {`#${id}`}
+                            {count !== null && ` (${count})`}
+                        </a>
+                    </li>
+                )
+            })}
         </ul>
     )
 }
+
+<style>
+    .blog-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-block: 1rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    .blog-tags li {
+        min-width: 0;
+    }
+
+    .blog-tags .blog-tag {
+        --tag-background: #cffafe;
+        --tag-hover: #a5f3fc;
+        --tag-text: #164e63;
+        --tag-focus: #0e7490;
+
+        display: inline-block;
+        max-width: 100%;
+        border-radius: 9999px;
+        padding: 0.25rem 0.625rem;
+        background-color: var(--tag-background);
+        color: var(--tag-text);
+        font-size: 0.8rem;
+        font-weight: 500;
+        line-height: 1.25rem;
+        overflow-wrap: anywhere;
+        text-decoration: none;
+    }
+
+    .blog-tags .blog-tag:hover {
+        background-color: var(--tag-hover);
+        text-decoration: underline;
+    }
+
+    .blog-tags .blog-tag:focus-visible {
+        outline: 2px solid var(--tag-focus);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .blog-tags .blog-tag {
+            --tag-background: #164e63;
+            --tag-hover: #155e75;
+            --tag-text: #cffafe;
+            --tag-focus: #67e8f9;
+        }
+    }
+</style>

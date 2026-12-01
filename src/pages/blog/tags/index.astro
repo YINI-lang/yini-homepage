@@ -1,6 +1,7 @@
 ---
+import BlogTags from '../../../components/blog/BlogTags.astro'
 import BlogListingLayout from '../../../layouts/BlogListingLayout.astro'
-import { blogTagPath, getBlogTags, getPublishedPosts } from '../../../lib/blog'
+import { getBlogTags, getPublishedPosts } from '../../../lib/blog'
 
 const posts = await getPublishedPosts()
 const tags = getBlogTags(posts)
@@ -13,13 +14,7 @@ const tags = getBlogTags(posts)
 >
     {
         tags.length > 0 ? (
-            <ul>
-                {tags.map(({ id, count }) => (
-                    <li>
-                        <a href={blogTagPath(id)}>{id}</a> ({count})
-                    </li>
-                ))}
-            </ul>
+            <BlogTags tags={tags} label="Blog topics" />
         ) : (
             <p>No tags are available yet.</p>
         )
