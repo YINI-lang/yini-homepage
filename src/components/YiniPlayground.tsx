@@ -290,6 +290,7 @@ export default function YiniPlayground() {
     const [error, setError] = useState<string>('')
     const [status, setStatus] = useState<ValidationStatus>('pending')
     const [canShowUseYiniCta, setCanShowUseYiniCta] = useState(false)
+    const [ready, setReady] = useState(false)
 
     function parseNow({
         src = code,
@@ -303,6 +304,7 @@ export default function YiniPlayground() {
         setError('')
 
         try {
+            // The editor needs diagnostics even when the output hides metadata.
             const opts = {
                 strictMode,
                 failLevel: parserFailLevel,
@@ -316,15 +318,14 @@ export default function YiniPlayground() {
             const meta = parsed?.meta ?? {}
             const errorCount = meta?.diagnostics?.errors?.errorCount ?? 0
 
-            setOutput(
-                buildOutput(
-                    outputMode,
-                    parsedData,
-                    meta,
-                    includeOutputMeta,
-                    outputIndent,
-                ),
+            const formattedOutput = buildOutput(
+                outputMode,
+                parsedData,
+                meta,
+                includeOutputMeta,
+                outputIndent,
             )
+            setOutput(formattedOutput)
 
             if (errorCount > 0) {
                 setStatus('invalid')
@@ -342,6 +343,7 @@ export default function YiniPlayground() {
             } else {
                 setStatus('valid')
                 setCanShowUseYiniCta(revealUseYiniCta)
+                return Boolean(formattedOutput)
             }
         } catch (e: unknown) {
             const issue =
@@ -354,6 +356,8 @@ export default function YiniPlayground() {
             setStatus('invalid')
             setCanShowUseYiniCta(false)
         }
+
+        return false
     }
 
     function clearScheduledAutoParse() {
@@ -366,60 +370,72 @@ export default function YiniPlayground() {
     }
 
     useEffect(() => {
+        let nextIndent = indentSize
         try {
             localStorage.removeItem(LEGACY_LS_CODE_KEY)
-
-            const params = new URLSearchParams(location.search)
-            const fromUrl = params.get('code')
-            const savedIndentRaw = localStorage.getItem(LS_INDENT_KEY)
-            let nextCode = DEFAULT_SNIPPET
-            let nextIndent = indentSize
-
-            if (fromUrl) {
-                nextCode = fromUrl
+            const savedIndent = Number(localStorage.getItem(LS_INDENT_KEY))
+            if (isIndentSize(savedIndent)) {
+                nextIndent = savedIndent
             }
-
-            if (savedIndentRaw) {
-                const parsedIndent = Number(savedIndentRaw)
-                if (isIndentSize(parsedIndent)) {
-                    nextIndent = parsedIndent
-                }
-            }
-
-            setCode(nextCode)
-            setIndentSize(nextIndent)
-            setSelectedExampleId(getExampleIdForCode(nextCode))
-            parseNow({
-                src: nextCode,
-                outputIndent: nextIndent,
-                revealUseYiniCta: false,
-            })
         } catch {
-            //
+            // Saved preferences are optional.
         }
+
+        const startupOptions = {
+            outputIndent: nextIndent,
+            revealUseYiniCta: false,
+        }
+        // Check startup with a known example. Shared code can have errors
+        // and should still open in the editor so the user can fix it.
+        if (!parseNow({ src: DEFAULT_SNIPPET, ...startupOptions })) {
+            return
+        }
+
+        const sharedCode =
+            typeof URLSearchParams === 'function'
+                ? new URLSearchParams(location.search).get('code')
+                : null
+        if (sharedCode && sharedCode !== DEFAULT_SNIPPET) {
+            setCode(sharedCode)
+            setSelectedExampleId(getExampleIdForCode(sharedCode))
+            parseNow({ src: sharedCode, ...startupOptions })
+        }
+        setIndentSize(nextIndent)
+        setReady(true)
     }, [])
 
     useEffect(() => {
+        if (!ready) return
+
+        // Keep the page's fallback visible until React has rendered the editor.
+        const fallback = document.getElementById('playground-fallback')
+        if (fallback) fallback.hidden = true
+
         const animationFrame = requestAnimationFrame(() => {
             inputRef.current?.focus()
         })
 
         return () => cancelAnimationFrame(animationFrame)
-    }, [])
+    }, [ready])
 
     useEffect(() => {
+        // Wait until startup reads the saved indentation before writing it.
+        if (!ready) return
+
         try {
             localStorage.setItem(LS_INDENT_KEY, String(indentSize))
         } catch {
             //
         }
-    }, [indentSize])
+    }, [indentSize, ready])
 
     useEffect(() => {
         return () => clearScheduledAutoParse()
     }, [])
 
     useEffect(() => {
+        if (!ready) return
+
         function onKey(e: KeyboardEvent) {
             if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                 e.preventDefault()
@@ -431,7 +447,7 @@ export default function YiniPlayground() {
 
         window.addEventListener('keydown', onKey)
         return () => window.removeEventListener('keydown', onKey)
-    }, [code, strict, includeMeta, failLevel, indentSize, mode])
+    }, [code, strict, includeMeta, failLevel, indentSize, mode, ready])
 
     function markPending() {
         setStatus('pending')
@@ -458,6 +474,7 @@ export default function YiniPlayground() {
         }
 
         markPending()
+        // Give the user a moment to finish typing before parsing again.
         autoParseTimerRef.current = setTimeout(() => {
             autoParseTimerRef.current = null
             parseNow(options)
@@ -492,6 +509,8 @@ export default function YiniPlayground() {
     }
 
     const yiniParserVersion = YINI_PARSER_VERSION.replace(/^\^/, '') // Remove "^" if it appears at the beginning.
+
+    if (!ready) return null
 
     return (
         <div className="container-wide section-pad">

@@ -65,17 +65,25 @@ export default function Header({ isProd }: HeaderProps) {
 
     // Load initial theme (persisted or system preference)
     useEffect(() => {
-        const saved = localStorage.getItem('theme')
         const prefersDark = window.matchMedia?.(
             '(prefers-color-scheme: dark)',
         ).matches
-        setDark(saved ? saved === 'dark' : !!prefersDark)
+        try {
+            const saved = localStorage.getItem('theme')
+            setDark(saved ? saved === 'dark' : !!prefersDark)
+        } catch {
+            setDark(!!prefersDark)
+        }
     }, [])
 
     // Apply theme class to <html> and persist
     useEffect(() => {
         document.documentElement.classList.toggle('dark', dark)
-        localStorage.setItem('theme', dark ? 'dark' : 'light')
+        try {
+            localStorage.setItem('theme', dark ? 'dark' : 'light')
+        } catch {
+            // Saving the theme is optional.
+        }
     }, [dark])
 
     /*
