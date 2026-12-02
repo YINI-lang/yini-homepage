@@ -72,9 +72,7 @@ export default function BlogPostHighlights({ variant, initialPosts }: Props) {
     return (
         <section aria-labelledby={headingId} className="my-12">
             <h2 id={headingId}>
-                {isLatest
-                    ? 'Latest from the YINI Blog'
-                    : '📖 Explore YINI further'}
+                {isLatest ? 'Latest YINI Articles' : '📖 Explore YINI further'}
             </h2>
             <p>
                 {isLatest
@@ -86,8 +84,7 @@ export default function BlogPostHighlights({ variant, initialPosts }: Props) {
                     isLatest
                         ? 'not-prose my-6 grid list-none gap-6 p-0 lg:grid-cols-3'
                         : 'not-prose my-6 list-none space-y-6 p-0'
-                }
-            >
+                }>
                 {posts.map((post) => (
                     <li
                         key={post.href}
@@ -95,8 +92,7 @@ export default function BlogPostHighlights({ variant, initialPosts }: Props) {
                             isLatest
                                 ? 'flex min-w-0 flex-col rounded-lg border border-slate-200 p-5 dark:border-slate-700'
                                 : 'min-w-0'
-                        }
-                    >
+                        }>
                         <p className="m-0 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                             <time dateTime={post.pubDate}>
                                 {post.dateLabel}
@@ -113,8 +109,7 @@ export default function BlogPostHighlights({ variant, initialPosts }: Props) {
                         {isLatest && (
                             <a
                                 href={post.href}
-                                className="mt-auto text-sm font-medium"
-                            >
+                                className="mt-auto text-sm font-medium">
                                 Read article <span aria-hidden="true">→</span>
                                 <span className="sr-only">: {post.title}</span>
                             </a>

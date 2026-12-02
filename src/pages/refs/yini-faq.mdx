@@ -73,7 +73,7 @@ It focuses on **readability, structure, and reliability**.
 
 ### Q – What is YINI based on or influenced by?
 
-YINI is inspired by several well-known formats and languages, including **INI, JSON, Python**, and **Markdown**, along with a few familiar conventions from C-style languages.
+YINI is inspired by several well-known formats and languages, including **INI, JSON, C-like languages, Python**, and **Markdown**, along with a few familiar conventions from C-style languages.
 From INI it keeps the simple key/value structure, from JSON and Python it adopts clear and predictable data types, from Markdown it borrows a focus on readability, and from C-style languages it takes influence for features like line comments (`//`) and block comments (`/* … */`).
 Together, these ideas form a configuration format that is human-friendly, structured, and clear — familiar to read, but more capable than classic INI.
 
@@ -140,6 +140,20 @@ incompatible changes, new compatible features, or corrections.
 YINI is still a release candidate, so changes remain possible before 1.0.0.
 Changes should be documented in the specification's change log and project
 release notes.
+
+### Q – What are lenient and strict modes in YINI?
+
+**Lenient and strict modes control which rules a YINI file must follow.**
+
+- **Lenient mode** is the default. It allows a few shortcuts, such as leaving out the `/END` line.
+- **Strict mode** requires exactly one top-level section and an `/END` line to mark the end of the file. It's useful when you want to enforce a consistent structure across your configuration files.
+
+### Q – How does YINI enforce lenient or strict mode if it's a configuration file format/specification?
+
+The format/specification does not do this directly. Instead, the **parser** enforces the rules of lenient or strict mode.
+So the YINI specification defines the rules for both modes. The **parser**, which is the software that reads the file, checks that the file follows those rules.
+
+The application or tool reading the file can choose which mode to use. For example, if it chooses strict mode and the file is missing the `/END` line, the parser reports an error.
 
 ### Q – Why does YINI have both strict and lenient modes?
 
@@ -274,6 +288,7 @@ characters that are not allowed in a simple name:
 ### Q – How does YINI handle duplicate keys or sections?
 
 The following duplicate-handling rules apply in YINI 1.0.0 RC7:
+
 - Duplicate **sections under the same parent** are errors in both modes.
 - Duplicate **keys** are errors in strict mode. In lenient mode, the first
   value wins and later duplicate keys are ignored with a warning.

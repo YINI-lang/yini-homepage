@@ -156,7 +156,7 @@ export default function Header({ isProd }: HeaderProps) {
                     href={CONFIG.siteLinks.navMenu.metaInfo.blog.url}
                     title={CONFIG.siteLinks.navMenu.metaInfo.blog.title}
                     className={cssClasses}>
-                    Blog
+                    Blog/Articles
                 </a>
             </>
         )
