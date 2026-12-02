@@ -43,12 +43,16 @@ const { tags, label = 'Article tags' } = Astro.props
     }
 
     .blog-tags .blog-tag {
-        --tag-background: #cffafe;
-        --tag-hover: #a5f3fc;
-        --tag-text: #164e63;
+        /* --tag-background: #cffafe;*/
+        --tag-background: oklch(58.8% 0.158 241.966);
+        /* --tag-hover: #a5f3fc; */
+        --tag-hover: #333;
+        /* --tag-text: #164e63; */
+        --tag-text: #eee;
         --tag-focus: #0e7490;
 
         display: inline-block;
+        opacity: 0.9;
         max-width: 100%;
         border-radius: 9999px;
         padding: 0.25rem 0.625rem;

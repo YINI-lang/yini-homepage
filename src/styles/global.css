@@ -81,6 +81,10 @@
         @apply text-sky-600 underline;
     }
 
+    a:hover:not(.btn) {
+        @apply text-[#333] underline;
+    }
+
     /* Focus ring for all links (incl. buttons) */
     a:focus-visible {
         @apply rounded ring-2 ring-sky-400 outline-none;
@@ -191,6 +195,10 @@
     /* Links (you already underline by default) */
     a:not(.btn) {
         @apply text-sky-400;
+    }
+
+    a:hover:not(.btn) {
+        @apply text-[#ccc];
     }
 
     /* Typography plugin inversion */
