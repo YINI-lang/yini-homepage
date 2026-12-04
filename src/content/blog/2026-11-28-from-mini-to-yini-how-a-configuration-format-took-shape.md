@@ -8,7 +8,7 @@ tags:
     - configuration
     - history
     - language-design
-featured: true
+featured: false
 draft: false
 ---
 

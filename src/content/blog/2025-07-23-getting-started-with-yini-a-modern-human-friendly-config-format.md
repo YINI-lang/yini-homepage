@@ -17,7 +17,7 @@ draft: false
 ## Intro to the YINI Config Format
 
 > Originally published on [DEV Community](https://dev.to/marko_kseppnen_6250a7f/getting-started-with-yini-a-modern-human-friendly-config-format-4n6p) ↗ on July 23, 2025.
-> Updated on November 28, 2026, for YINI Specification 1.0.0-RC.7.
+> Updated on November 28, 2026, for YINI Specification 1.0.0 RC 7.
 
 Hi, 
 

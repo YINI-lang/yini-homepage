@@ -23,6 +23,7 @@ const canonical = new URL(blogPostPath(data.slug), Astro.site).href
     headSocialUrl={canonical}
 >
     <a class="text-sm" href="/blog/">← Back to Blog</a>
+    <br /><br />
     <h1>{data.title}</h1>
     <p>{data.description}</p>
     <p class="text-sm">

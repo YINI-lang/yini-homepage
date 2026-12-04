@@ -16,7 +16,7 @@ draft: false
 ## YINI format: RC 7 Is Here!
 
 > Originally published on [DEV Community](https://dev.to/marko_kseppnen_6250a7f/yini-format-rc-7-is-here-a-new-specification-updated-parsers-and-cli-1ab0) ↗ on November 15, 2026.
-> Updated on December 1, 2026, for YINI Specification 1.0.0-RC.7.
+> Updated on December 1, 2026, for YINI Specification 1.0.0 RC 7.
 
 Good news for anyone following the YINI project!
 
