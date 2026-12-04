@@ -1,5 +1,5 @@
 ---
-title: 'YINI — A Simpler Config Format, When INI Falls Short'
+title: 'Say hi to YINI — A Simpler Config Format, When INI Falls Short'
 description: 'Why I created YINI, an INI-inspired configuration format with typed values and nested sections. Compare short examples in YINI, JSON, and YAML.'
 slug: 'yini-a-simpler-config-format-when-ini-falls-short'
 pubDate: '2025-05-05'
