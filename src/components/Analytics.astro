@@ -4,7 +4,7 @@
 ---
 
 <script>
-    const botDetectionTimeoutMs = 1100
+    const botDetectionTimeoutMs = 1500
 
     type AnalyticsCommand = (...args: unknown[]) => void
 
@@ -109,7 +109,7 @@
                 new Promise<boolean>((resolve) => {
                     timeout = window.setTimeout(
                         () => resolve(false),
-                        botDetectionTimeoutMs,
+                        botDetectionTimeoutMs || 1500,
                     )
                 }),
             ])
