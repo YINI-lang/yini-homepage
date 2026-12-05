@@ -4,11 +4,14 @@
 
 This file tracks meaningful public-facing changes, such as major content updates, new documentation pages, navigation changes, examples, SEO updates, and important build or deployment changes.
 
-Minor typo fixes, styling tweaks, and small rewordings are not listed here. See the git commit history for those details.
+**NOTE:** Minor typo fixes, styling tweaks, and small rewordings are not listed here. See the git commit history for those details.
+
+---
 
 ## 2026 Dec
 
 - **Improved:** The Playground explains what to try when JavaScript is unavailable or the browser lacks required features. Examples still load when browser storage is blocked.
+- **Changed:** Umami skips visits from detected bots, which can still browse the site normally.
 
 ## 2026 Oct
 - **Added:** Added new page for the YINI parser for the Go language.

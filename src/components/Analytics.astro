@@ -3,15 +3,26 @@
 // Recommended placement: src/layouts/BaseLayout.astro, inside <head>.
 ---
 
-<script is:inline>
+<script>
+    const botDetectionTimeoutMs = 1100
+
+    type AnalyticsCommand = (...args: unknown[]) => void
+
+    const analyticsWindow: Window & {
+        yiniAnalyticsEnabled?: boolean
+        dataLayer?: unknown[]
+        gtag?: AnalyticsCommand
+        clarity?: AnalyticsCommand & { q?: unknown[][] }
+    } = window
+
     function loadYiniAnalytics() {
         const analyticsHosts = new Set(['yini-lang.org', 'www.yini-lang.org'])
 
-        window.yiniAnalyticsEnabled = analyticsHosts.has(
+        analyticsWindow.yiniAnalyticsEnabled = analyticsHosts.has(
             window.location.hostname,
         )
 
-        if (!window.yiniAnalyticsEnabled) return
+        if (!analyticsWindow.yiniAnalyticsEnabled) return
 
         // --- Google Analytics -----------------------------------------------
         const gtagScript = document.createElement('script')
@@ -20,13 +31,13 @@
             'https://www.googletagmanager.com/gtag/js?id=G-BMK7JS36XR'
         document.head.appendChild(gtagScript)
 
-        window.dataLayer = window.dataLayer || []
-        window.gtag = function (...args) {
-            window.dataLayer.push(args)
+        analyticsWindow.dataLayer = analyticsWindow.dataLayer || []
+        analyticsWindow.gtag = function (...args) {
+            analyticsWindow.dataLayer?.push(args)
         }
 
-        window.gtag('js', new Date())
-        window.gtag('config', 'G-BMK7JS36XR')
+        analyticsWindow.gtag('js', new Date())
+        analyticsWindow.gtag('config', 'G-BMK7JS36XR')
 
         // --- Plausible ------------------------------------------------------
         // const plausibleScript = document.createElement('script')
@@ -49,20 +60,27 @@
         //     }
         // window.plausible.init()
 
-        // --- Umami ----------------------------------------------------------
-        const umamiScript = document.createElement('script')
-        umamiScript.defer = true
-        umamiScript.src = 'https://cloud.umami.is/script.js'
-        umamiScript.dataset.websiteId = 'fc9fad19-a82f-429a-a0b5-d2376198c87d'
-        document.head.appendChild(umamiScript)
+        void isBot().then((bot) => {
+            if (!bot) {
+                // --- Umami --------------------------------------------------
+                const umamiScript = document.createElement('script')
+                umamiScript.defer = true
+                umamiScript.src = 'https://cloud.umami.is/script.js'
+                umamiScript.dataset.websiteId =
+                    'fc9fad19-a82f-429a-a0b5-d2376198c87d'
+                document.head.appendChild(umamiScript)
+            }
+        })
 
         // --- MS Clarity -----------------------------------------------------
-        window.clarity =
-            window.clarity ||
+        analyticsWindow.clarity =
+            analyticsWindow.clarity ||
             function (...args) {
-                const queue = window.clarity.q || []
-                queue.push(args)
-                window.clarity.q = queue
+                const clarity = analyticsWindow.clarity
+                if (clarity) {
+                    const queue = (clarity.q ??= [])
+                    queue.push(args)
+                }
             }
 
         const clarityScript = document.createElement('script')
@@ -77,6 +95,29 @@
         //     'https://yini-lang.goatcounter.com/count'
         // goatCounterScript.src = 'https://gc.zgo.at/count.js'
         // document.head.appendChild(goatCounterScript)
+    }
+
+    async function isBot(): Promise<boolean> {
+        let timeout: number | undefined
+
+        try {
+            return await Promise.race([
+                import('@fingerprintjs/botd')
+                    .then(({ load }) => load({ monitoring: false }))
+                    .then((detector) => detector.detect())
+                    .then(({ bot }) => bot),
+                new Promise<boolean>((resolve) => {
+                    timeout = window.setTimeout(
+                        () => resolve(false),
+                        botDetectionTimeoutMs,
+                    )
+                }),
+            ])
+        } catch {
+            return false
+        } finally {
+            window.clearTimeout(timeout)
+        }
     }
 
     loadYiniAnalytics()
