@@ -4,7 +4,8 @@
 ---
 
 <script>
-    const botDetectionTimeoutMs = 500
+    const minPositiveBotDetections = 2
+    const botDetectionTimeoutMs = 1500
 
     type AnalyticsCommand = (...args: unknown[]) => void
 
@@ -60,17 +61,8 @@
         //     }
         // window.plausible.init()
 
-        void isBot().then((bot) => {
-            if (!bot) {
-                // --- Umami --------------------------------------------------
-                const umamiScript = document.createElement('script')
-                umamiScript.defer = true
-                umamiScript.src = 'https://cloud.umami.is/script.js'
-                umamiScript.dataset.websiteId =
-                    'fc9fad19-a82f-429a-a0b5-d2376198c87d'
-                document.head.appendChild(umamiScript)
-            }
-        })
+        // --- Umami ----------------------------------------------------------
+        void loadUmami()
 
         // --- MS Clarity -----------------------------------------------------
         analyticsWindow.clarity =
@@ -97,27 +89,43 @@
         // document.head.appendChild(goatCounterScript)
     }
 
-    async function isBot(): Promise<boolean> {
+    async function loadUmami() {
         let timeout: number | undefined
 
         try {
-            return await Promise.race([
-                import('@fingerprintjs/botd')
-                    .then(({ load }) => load({ monitoring: false }))
-                    .then((detector) => detector.detect())
-                    .then(({ bot }) => bot),
+            const bot = await Promise.race([
                 new Promise<boolean>((resolve) => {
                     timeout = window.setTimeout(
                         () => resolve(false),
-                        botDetectionTimeoutMs || 1500,
+                        botDetectionTimeoutMs,
                     )
                 }),
+                isBot(),
             ])
+            if (bot === true) return
         } catch {
-            return false
+            // Load Umami even if bot detection fails.
         } finally {
             window.clearTimeout(timeout)
         }
+
+        const umamiScript = document.createElement('script')
+        umamiScript.defer = true
+        umamiScript.src = 'https://cloud.umami.is/script.js'
+        umamiScript.dataset.websiteId = 'fc9fad19-a82f-429a-a0b5-d2376198c87d'
+        document.head.appendChild(umamiScript)
+    }
+
+    async function isBot(): Promise<boolean> {
+        const { load } = await import('@fingerprintjs/botd')
+        const detector = await load({ monitoring: false })
+        detector.detect()
+
+        const detections = detector.getDetections() ?? {}
+        const positiveDetections = Object.values(detections).filter(
+            ({ bot }) => bot === true,
+        )
+        return positiveDetections.length >= minPositiveBotDetections
     }
 
     loadYiniAnalytics()
