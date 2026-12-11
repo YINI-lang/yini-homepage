@@ -82,6 +82,8 @@ name = "My App Title"
 version = "1.2.3"
 pageSize = 25
 darkTheme = off
+
+/END
 ```
 
 You can parse it like this:
@@ -247,7 +249,8 @@ Warnings: 1
           It's recommended to end a YINI file with a newline.
 ```
 
-In this example, the file has no errors, so validation succeeds. The warning only says that the file should end with a newline.
+Validation succeeds with a CLI advisory about the missing final newline. RC.7
+allows a complete final line to end at EOF in either parsing mode.
 
 Warnings are useful because they point out things that are allowed, but may be worth fixing for consistency or readability.
 

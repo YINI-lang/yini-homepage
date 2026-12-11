@@ -86,17 +86,20 @@ colors   = ["red", "green", "blue"]
 database = { host: "localhost", port: 5432 }
 ```
 
-Use backticks for section or key names that contain spaces, punctuation, or other characters that are not allowed in plain names:
+Use backticks (`` ` ``) for section or key names that contain spaces, punctuation, or other characters that are not allowed in plain names:
 
 ```yini
-user id = 1      # ❌ Invalid
-`user id` = 1    # ✅ Valid
+`user id` = 1
+`api.version` = "v1"
+`1stUser` = "Alice"
+```
 
-api.version = "v1"   # ❌ Invalid
-`api.version` = "v1" # ✅ Valid
+These assignments are invalid in both modes:
 
-1stUser = "Alice"    # ❌ Invalid
-`1stUser` = "Alice"  # ✅ Valid
+```text
+user id = 1 // Invalid ❌
+api.version = "v1" // Invalid ❌
+1stUser = "Alice" // Invalid ❌
 ```
 
 > See section 9 for more advanced naming rules.
@@ -264,8 +267,14 @@ interval = 30 # Good
 The `;` comment style is only for full-line comments. It must be the first non-whitespace character on the line.
 
 ```yini
-; Good ✅
-timeout = 30 ; Invalid ❌
+; Timeout in seconds.
+timeout = 30
+```
+
+A semicolon after a setting causes an error:
+
+```text
+timeout = 30 ; Timeout in seconds. // Invalid ❌
 ```
 
 > Outside string literals and backticked identifiers, `#` always starts a comment. No whitespace is required before or after it, so `color = #336699` leaves `color` without a value: `null` with a warning in lenient mode, or an error in strict mode. Write a hex number as `0x336699` or `hex:336699`.
@@ -462,17 +471,8 @@ Strict mode is more careful. It is useful when you want stronger validation, cle
 
 ### Optional Mode Declaration
 
-A YINI file may declare the mode it expects:
-
-```yini
-@yini lenient
-```
-
-```yini
-@yini strict
-```
-
-This tells readers which mode the file is meant for.
+A YINI file can declare its expected mode in the header with `@yini lenient`
+or `@yini strict`.
 
 It does not switch the parser mode by itself. The parser, CLI option, API call, or application still chooses whether to use lenient or strict mode.
 
@@ -639,11 +639,11 @@ For deeper nesting, use numeric shorthand:
 ^10 VeryDeep           # Level 10
 ```
 
-Numeric shorthand requires a space or tab after the number. These header fragments assume a depth-9 parent has already been established:
+Numeric shorthand requires a space or tab after the number. The example above
+uses `^10 VeryDeep` after a level-9 parent. This header fragment is invalid:
 
-```yini
-^10 VeryDeep     # ✅ Valid
-^10VeryDeep      # ❌ Invalid
+```text
+^10VeryDeep // Invalid ❌
 ```
 
 ### More Advanced Features

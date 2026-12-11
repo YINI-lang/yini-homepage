@@ -14,7 +14,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
 
 A **quick reference** for writing clean, readable YINI configuration files.
 
-Want to test a snippet while reading? Open the [YINI Playground](/playground).
+The complete examples on this page use lenient mode. You can try them in the
+[YINI Playground](/playground).
 
 YINI makes data files (such as configuration files and application settings) easy for humans to read
 **and** predictable for machines to process — like INI, but with **real structure**, lists (arrays), objects, and comments.
@@ -30,7 +31,7 @@ YINI makes data files (such as configuration files and application settings) eas
 | **Section heading: level&nbsp;1** | `^ App`                                                                                                                                                                                                                                                        |
 | **Section heading: level&nbsp;2** | `^^ Database`                                                                                                                                                                                                                                                  |
 | **Section heading: level&nbsp;3** | `^^^ Pool`                                                                                                                                                                                                                                                     |
-| **Section marker separator**      | `^^^_^^^_^^^ DeepSection`<br/>`_` may visually separate repeated section markers and does not count toward section depth.                                                                                                                                      |
+| **Section marker separator**      | `^^^_^^^_^^^ DeepSection` is a header fragment at level 9. Establish levels 1–8 first.<br/>`_` separates repeated section markers without changing the depth. |
 | **String**                        | `"text"`, `'text'`, `"C:\Users\Robin"`, `'/usr/local/bin'` <br/>👉 Strings are raw by default — `\` and `\n` are treated as normal text<br/>👉 Use `E"..."` or `e'...'` for escape sequences like `\n`, `\t`, `\\` (escapes are transformed during parse time) |
 | **Number**                        | `42`, `3.14`, `-10`, `1e4`                                                                                                                                                                                                                                     |
 | **Boolean**                       | `true`, `false`, `on`, `off`, `yes`, `no` _(case-insensitive)_                                                                                                                                                                                                 |
@@ -131,9 +132,9 @@ service = {
 
 ## 🧭 Important Rules
 
-- **Indentation is cosmetic** — structure is defined by section markers (`^`, `^^`, `^^^`, etc.).
-- Repeated section markers are supported **up to level 9**. For deeper nesting, use numeric shorthand such as `^10 DeepSection`.
-- **Strings must be quoted** using `'...'` or `"..."`.
+- **Section markers define nesting.** Indent section headers for readability.
+- Repeated section markers are supported **up to level 9**. Use numeric shorthand at level 10 and deeper. The header `^10 DeepSection` requires a level-9 parent.
+- **Strings must be quoted** using `'...'`, `"..."`, or `"""..."""`.
 - **Strings are raw by default**. Use `E"..."` or `e'...'` only when you need escape sequences like `\n` or `\t`.
 - `key = value` assigns a single value.
 - Lists are assigned with `=` and square brackets, for example `items = ["one", "two"]`.
@@ -179,7 +180,9 @@ YINI supports multiple numeric formats:
 | **Duodecimal (base-12)**  | `0z2BA9`, `0z2EX9`<br/><br/>Digits: `0–9`, `A` or `X` = 10, `B` or `E` = 11 _(case-insensitive)_<br/>💡 `0z10` equals decimal 12.          |
 | **Digit separators**      | `1_000`, `0x_FF_AA_00`, `0b_1010_1100`, `hex:FF_AA_00`<br/><br/>Underscores are for readability and do not change the numeric value.       |
 
-Number literals need no quotes. Non-decimal integers must fit the signed 64-bit range in both modes. Prefer `0b` for binary; the older `%` prefix remains valid but is deprecated in RC7.
+Write number literals without quotes. All integers must fit the signed 64-bit
+range in both modes. Prefer `0b` for binary. The older `%` prefix remains valid
+and is deprecated in RC7.
 
 ---
 
@@ -202,6 +205,9 @@ timeout = null
 ---
 
 ## 🧪 Example 2 — Practical Config with Comments
+
+This example demonstrates a blank value. In lenient mode, `timeout =` produces
+`null` and a warning.
 
 ```yini
 # Optional YINI marker
