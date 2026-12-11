@@ -8,9 +8,7 @@ Features shown:
   - Numeric shorthand section markers:
     `^10` means a level 10 section, and `^11` means a nested level 11 section.
 
-    Numeric shorthand is mainly useful when repeated section markers are no longer
-    practical, or when the nesting level is deeper than the repeated-marker form
-    should be used for.
+    Numeric shorthand works at any depth and is required at level 10 and deeper.
 
     In this example, the earlier sections build the path down to level 9.
     Then `^10 SMTP` creates a level 10 section inside `Mail`.

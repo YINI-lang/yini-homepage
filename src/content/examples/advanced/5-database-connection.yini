@@ -3,7 +3,7 @@
 /*
 
 Features:
-  - Using alternative section marker "§" (for high-end systems)
+  - Using the Unicode section marker "§"
   - Nested sections
   - Objects
   - Strings (double quotes)

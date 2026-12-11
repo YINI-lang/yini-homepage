@@ -16,7 +16,7 @@ explicit_raw = R"First line\nSecond line"
 escaped = E"First line\nSecond line"
 tabbed = E"Name:\tRobin"
 
-# Triple quotes preserve a multiline block, including its line breaks.
+# Triple quotes preserve line breaks and normalize their endings to LF.
 message = """Hello!
 
 Welcome to the YINI playground.

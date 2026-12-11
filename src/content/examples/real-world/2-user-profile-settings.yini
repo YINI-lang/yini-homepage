@@ -3,7 +3,7 @@
 /*
 
 Features:
-  - Section nesting (up to 3 levels)
+  - Three levels of section nesting
   - Strings (single/double quotes)
   - Strings, nulls, booleans
   - List (array)

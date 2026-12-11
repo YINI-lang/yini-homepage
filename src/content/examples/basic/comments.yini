@@ -9,6 +9,7 @@
     debug = false    // inline comment, after a value
 
     # Full-line comment using the alternate "#" style
+    ; A semicolon starts a full-line comment.
     pageSize = 25
 
 ^^ Logging

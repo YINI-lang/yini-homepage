@@ -4,6 +4,7 @@
 ^ MultiLineStrings
 
 ^^ RawBlock
+# Source line endings become LF in the parsed string.
 description = """This text spans
 more than one line.
 Line breaks are preserved.

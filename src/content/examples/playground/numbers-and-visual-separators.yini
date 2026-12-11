@@ -24,7 +24,7 @@ duodecimal = 0z_2EX9  // X is 10 and E is 11 in base 12.
 hexadecimal = 0x_FF_AA_00
 hexadecimal_alternative = hex:_FF_AA_00
 
-# Underscores can also group repeated ^ markers in sets of three.
+# Underscores can separate groups of repeated ^ markers.
 # Only the carets count, so the final section below is at depth 6.
 ^^ SectionDepth2
 depth = 2
