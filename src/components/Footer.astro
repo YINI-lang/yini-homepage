@@ -13,7 +13,7 @@ const year = new Date().getFullYear()
 
 <!-- Footer (dark) -->
 <footer class="full-bleed mt-1 bg-slate-900 text-slate-300">
-    <div class="mx-auto max-w-3xl px-4 pt-10 pb-6">
+    <div class="mx-auto max-w-3xl px-4 pt-10 pb-4">
         <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
             <!-- Brand / Tagline -->
             <div>
@@ -262,41 +262,49 @@ const year = new Date().getFullYear()
                     />
                     DEV.to ↗
                 </a>
+                <a
+                    href={CONFIG.urls.external.gitHub.yiniSpec}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="trackClick('Ext. Link Clicked: Footer')"
+                    class="inline-flex items-center gap-2 rounded-md border border-slate-700 px-2 py-1 text-slate-300 no-underline hover:border-sky-400 hover:text-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                >
+                    <img
+                        src="/gfx/icons/mark-github-24.svg"
+                        alt=""
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        class="h-5 w-5 shrink-0 invert"
+                    />
+                    GitHub ↗
+                </a>
             </div>
             <!-- <div
                 class="flex flex-col items-center justify-between gap-3 md:flex-row"
             > -->
             <div class="text-center">
-                <div>
+                <div class="py-0.5">
                     <a
                         href={CONFIG.meta.homepageURL}
                         aria-label="YINI home"
                         class="text-slate-400 no-underline hover:text-sky-300 hover:underline"
                     >
-                        <span class="">© 2025-{year} YINI Config Format</span
+                        <span class=""
+                            >YINI Config Format · MIT or Apache 2.0 (per
+                            repository)</span
                         ></a
                     >
                 </div>
-                <!-- <div class="flex items-center gap-4">
+                <div class="py-0.5">
                     <a
-                        href={CONFIG.urls.external.discussions
-                            .yiniHomepageBugReport}
-                        title="Report a bug on this website"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onclick="trackClick('Ext. Link Clicked: Footer Bug Report')"
+                        href="/info/about-yini"
+                        aria-label="YINI home"
                         class="text-slate-400 no-underline hover:text-sky-300 hover:underline"
-                        >Report a bug ↗</a
                     >
-                    <a
-                        href={CONFIG.urls.external.gitHub.yiniOrg}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onclick="trackClick('Ext. Link Clicked: Footer Bottom Title')"
-                        class="text-slate-400 no-underline hover:text-sky-300 hover:underline"
-                        >YINI-lang Project on GitHub ↗</a
+                        <span class="">© 2025-{year} Marko K. Seppänen</span></a
                     >
-                </div> -->
+                </div>
             </div>
         </div>
     </div>
