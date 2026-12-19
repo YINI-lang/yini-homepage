@@ -521,53 +521,28 @@ export default function YiniPlayground() {
 
                 <div className="mt-2 text-slate-600 dark:text-slate-300">
                     <p>
-                        Paste or write YINI configuration code in the{' '}
-                        <strong>Input</strong> field on the left, and see the
-                        parsed output live on the right. Toggle{' '}
-                        <code>strict mode</code>, and choose{' '}
-                        <strong>JSON</strong> or <strong>POJO</strong> (plain
+                        Load a ready-made YINI example, or write or paste your
+                        own configuration in the <strong>Input</strong> editor.
+                        The output updates as you edit. You can toggle{' '}
+                        <strong>strict mode</strong> and view the result as{' '}
+                        <strong>JSON</strong> or <strong>POJO</strong> (a plain
                         JavaScript object).
-                        <br />
-                        This playground uses the official TypeScript/Node.js
-                        &nbsp;<code>yini-parser</code>.
                     </p>
                     <p className="mt-1 text-left text-sm">
-                        <span aria-hidden="true">&#128161;</span> Quick syntax
-                        reference:{' '}
-                        <a href="/refs/yini-cheat-sheet">
-                            <b>Cheat Sheet</b> for YINI code
-                        </a>
-                        .
+                        {/* TODO: FetchYINI_SPEC_VERSION from "yini-parser" package when it supports it. */}
+                        {' • '}Powered by the official <code>yini-parser</code>{' '}
+                        with support for{' '}
+                        <a href="/refs/specification">YINI 1.0.0-RC.7</a>
+                        <br />
+                        {' • '}Quick syntax reference:{' '}
+                        <a href="/refs/yini-cheat-sheet">YINI Cheat Sheet</a>
                     </p>
                 </div>
 
                 <hr className="mt-6 mb-3" />
 
-                <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
-                    <label className="inline-flex items-center gap-2">
-                        <span className="font-medium">Example:</span>
-                        <select
-                            className="rounded border border-slate-300 px-2 py-1 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
-                            value={selectedExampleId}
-                            onChange={(e) =>
-                                handleExampleChange(e.target.value)
-                            }>
-                            {selectedExampleId === 'custom' && (
-                                <option value="custom">Custom</option>
-                            )}
-                            {EXAMPLE_PRESETS.map((example) => (
-                                <option key={example.id} value={example.id}>
-                                    {example.label}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
-
-                    <a href="/learn-yini/examples/" className="text-sm">
-                        Browse more examples
-                    </a>
-
-                    <div className="flex items-center gap-3 text-sm">
+                <div className="mt-2 mb-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+                    <div className="flex flex-wrap items-center gap-3 text-sm">
                         <label className="inline-flex items-center gap-2">
                             <input
                                 type="checkbox"
@@ -601,46 +576,72 @@ export default function YiniPlayground() {
                             <span>JSON</span>
                         </label>
 
-                        <label className="inline-flex items-center gap-1">
-                            <input
-                                type="radio"
-                                name="out"
-                                value="pojo"
-                                checked={mode === 'pojo'}
-                                onChange={() => {
-                                    setMode('pojo')
-                                    parseAfterUserChange({
-                                        outputMode: 'pojo',
-                                    })
-                                }}
-                            />
-                            <span>POJO</span>
-                        </label>
-                    </div>
-                </div>
+                        <div className="flex items-center gap-3">
+                            <label className="inline-flex items-center gap-1">
+                                <input
+                                    type="radio"
+                                    name="out"
+                                    value="pojo"
+                                    checked={mode === 'pojo'}
+                                    onChange={() => {
+                                        setMode('pojo')
+                                        parseAfterUserChange({
+                                            outputMode: 'pojo',
+                                        })
+                                    }}
+                                />
+                                <span>POJO</span>
+                            </label>
 
-                <div className="mt-6 flex justify-end text-sm">
+                            <label className="inline-flex items-center gap-2">
+                                <span className="font-medium">Indent:</span>
+                                <select
+                                    className="rounded border border-slate-300 px-2 py-1 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                                    value={indentSize}
+                                    onChange={(e) => {
+                                        const nextIndent = Number(
+                                            e.target.value,
+                                        ) as IndentSize
+                                        setIndentSize(nextIndent)
+                                        parseAfterUserChange({
+                                            outputIndent: nextIndent,
+                                        })
+                                    }}>
+                                    <option value={2}>2 spaces</option>
+                                    <option value={3}>3 spaces</option>
+                                    <option value={4}>4 spaces</option>
+                                    <option value={6}>6 spaces</option>
+                                    <option value={8}>8 spaces</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
                     <label className="inline-flex items-center gap-2">
-                        <span className="font-medium">Indent:</span>
+                        <span className="font-medium">Load YINI example:</span>
                         <select
                             className="rounded border border-slate-300 px-2 py-1 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
-                            value={indentSize}
-                            onChange={(e) => {
-                                const nextIndent = Number(
-                                    e.target.value,
-                                ) as IndentSize
-                                setIndentSize(nextIndent)
-                                parseAfterUserChange({
-                                    outputIndent: nextIndent,
-                                })
-                            }}>
-                            <option value={2}>2 spaces</option>
-                            <option value={3}>3 spaces</option>
-                            <option value={4}>4 spaces</option>
-                            <option value={6}>6 spaces</option>
-                            <option value={8}>8 spaces</option>
+                            value={selectedExampleId}
+                            onChange={(e) =>
+                                handleExampleChange(e.target.value)
+                            }>
+                            {selectedExampleId === 'custom' && (
+                                <option value="custom">Custom</option>
+                            )}
+                            {EXAMPLE_PRESETS.map((example) => (
+                                <option key={example.id} value={example.id}>
+                                    {example.label}
+                                </option>
+                            ))}
                         </select>
                     </label>
+
+                    <a
+                        href="/learn-yini/examples/"
+                        className="ms-auto text-sm"
+                        title="Browse more YINI examples.">
+                        More examples
+                    </a>
                 </div>
 
                 <div className="my-4 flex flex-wrap items-center gap-4 py-4">
