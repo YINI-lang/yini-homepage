@@ -789,7 +789,7 @@ export default function YiniPlayground() {
                                 {error}
                             </pre>
                         ) : (
-                            <pre className="min-h-[320px] overflow-auto rounded-lg bg-slate-950 p-3 text-slate-100">
+                            <pre className="mt-0 min-h-[320px] overflow-auto rounded-lg bg-slate-950 p-3 text-slate-100">
                                 {output || '// Parsed output will appear here'}
                             </pre>
                         )}
