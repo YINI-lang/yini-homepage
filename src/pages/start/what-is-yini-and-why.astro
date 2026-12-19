@@ -62,12 +62,19 @@ const { explore } = await getBlogHighlights()
                 >
                     Get Started
                 </a>
-
                 <a
                     href={CONFIG.siteLinks.hero.playground.url}
-                    class="inline-block underline"
+                    class="btn btn-secondary"
                 >
                     Playground
+                </a>
+                <a
+                    href={CONFIG.urls.external.gitHub.yiniSpec}
+                    class="btn btn-tertiary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub ↗
                 </a>
             </div>
             <!-- <div
@@ -337,8 +344,8 @@ name = "Hello"`}</code></pre>
 
             <ul class="mt-2">
                 <li class="leading-relaxed">
-                    🛠 Validate and convert YINI files from the command line
-                    with the <a href="/tools/yini-cli">YINI CLI tool</a>.
+                    🛠 Validate and convert YINI files from the command line with
+                    the <a href="/tools/yini-cli">YINI CLI tool</a>.
                     <div class="text-sm">
                         The CLI can output JSON, YAML, XML, and JavaScript.
                     </div>
@@ -376,8 +383,8 @@ name = "Hello"`}</code></pre>
             <p>
                 YINI parsers are expected to use <strong
                     >lenient mode by default</strong
-                >. The <strong>strict mode</strong> is optional and intended for
-                cases where stronger validation is needed.
+                >. The <strong>strict mode</strong> is optional and intended for cases
+                where stronger validation is needed.
             </p>
 
             <ul>
@@ -408,9 +415,15 @@ name = "Hello"`}</code></pre>
 
         <section class="my-6 py-2 text-center">
             <div class="flex flex-wrap items-center justify-center gap-3">
-                <a
+                <!-- <a
                     href={CONFIG.siteLinks.navMenu.useYini.yiniParsers.url}
                     class="inline-flex items-center rounded-lg border px-4 py-2"
+                >
+                    Explore Parsers
+                </a> -->
+                <a
+                    href={CONFIG.siteLinks.navMenu.useYini.yiniParsers.url}
+                    class="btn btn-secondary"
                 >
                     Explore Parsers
                 </a>
@@ -525,8 +538,8 @@ port = 8080
 allowedOrigins = ["https://myapp.com", "http://localhost:3000"]
 `}</code></pre>
                 <p>
-                    <strong>Point:</strong> In YINI the hierarchy is signaled by
-                    markers, not whitespace.
+                    <strong>Point:</strong> In YINI the hierarchy is signaled by markers,
+                    not whitespace.
                 </p>
             </CollapsibleSection>
 

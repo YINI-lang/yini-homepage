@@ -146,12 +146,19 @@ const statusIcon = (status: EcosystemStatus) => {
                 >
                     Get Started
                 </a>
-
                 <a
                     href={CONFIG.siteLinks.hero.playground.url}
-                    class="inline-block underline"
+                    class="btn btn-secondary"
                 >
                     Playground
+                </a>
+                <a
+                    href={CONFIG.urls.external.gitHub.yiniSpec}
+                    class="btn btn-tertiary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub ↗
                 </a>
             </div>
         </section>
@@ -269,8 +276,8 @@ const statusIcon = (status: EcosystemStatus) => {
 
             <ul class="mt-2">
                 <li class="leading-relaxed">
-                    🛠 Validate and convert YINI files from the command line
-                    with the <a href="/tools/yini-cli">YINI CLI tool</a>.
+                    🛠 Validate and convert YINI files from the command line with
+                    the <a href="/tools/yini-cli">YINI CLI tool</a>.
                     <div class="text-sm">
                         It can export parsed data as JSON, YAML, XML, or
                         JavaScript.
@@ -470,9 +477,7 @@ name = "Hello"`}</code></pre>
                                                         {row.impl.href.startsWith(
                                                             'http',
                                                         ) && (
-                                                            <span>
-                                                                &nbsp;↗
-                                                            </span>
+                                                            <span>&nbsp;↗</span>
                                                         )}
                                                     </a>
                                                 ) : (

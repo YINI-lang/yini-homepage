@@ -76,12 +76,12 @@
         color: #111111;
     }
 
-    /* Normal links (skip .btn) — no underline by default, blue+underline on hover */
-    a:not(.btn) {
+    /* Secondary and tertiary buttons share the normal link styles. */
+    a:is(:not(.btn), .btn-secondary, .btn-tertiary) {
         @apply text-sky-600 underline;
     }
 
-    a:hover:not(.btn) {
+    a:hover:is(:not(.btn), .btn-secondary, .btn-tertiary) {
         @apply text-[#333] underline;
     }
 
@@ -97,7 +97,7 @@
     --tw-prose-counters: #111111 !important;
     --tw-prose-links: theme(colors.sky.600) !important;
 }
-.prose :where(a):not(.btn) {
+.prose :where(a):is(:not(.btn), .btn-secondary, .btn-tertiary) {
     color: theme(colors.sky.600);
     text-decoration: underline;
 }
@@ -135,8 +135,16 @@
 
 /* — Component buttons (stronger, explicit) — */
 @layer components {
-    .btn {
+    .btn:not(:where(.btn-secondary, .btn-tertiary)) {
         @apply inline-block rounded-lg px-5 py-2.5 !no-underline;
+    }
+
+    .btn.btn-secondary {
+        @apply inline-flex items-center rounded-lg border bg-sky-500/5 px-4 py-2 dark:bg-sky-400/10;
+    }
+
+    .btn.btn-tertiary {
+        @apply inline-block underline;
     }
 
     .btn-primary {
@@ -192,12 +200,12 @@
         color: #cbd5e1;
     } /* slate-300 */
 
-    /* Links (you already underline by default) */
-    a:not(.btn) {
+    /* Normal links and link-style buttons in dark mode. */
+    a:is(:not(.btn), .btn-secondary, .btn-tertiary) {
         @apply text-sky-400;
     }
 
-    a:hover:not(.btn) {
+    a:hover:is(:not(.btn), .btn-secondary, .btn-tertiary) {
         @apply text-[#ccc];
     }
 
