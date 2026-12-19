@@ -154,11 +154,18 @@ const statusIcon = (status: EcosystemStatus) => {
                 </a>
                 <a
                     href={CONFIG.urls.external.gitHub.yiniSpec}
-                    class="btn btn-tertiary"
+                    class="btn btn-tertiary inline-flex items-center gap-1.5 whitespace-nowrap"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    GitHub ↗
+                    <img
+                        src="/gfx/icons/mark-github-24.svg"
+                        alt=""
+                        width="16"
+                        height="16"
+                        class="shrink-0 opacity-70 dark:invert"
+                    />
+                    <span>GitHub ↗</span>
                 </a>
             </div>
         </section>
