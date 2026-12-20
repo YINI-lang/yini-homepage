@@ -272,11 +272,22 @@ const { explore } = await getBlogHighlights()
     <!-- Quick Start -->
     <Fragment slot="full-bleed">
         <section class="mx-auto max-w-3xl pt-1 pb-6">
-            <h2>⚡ Try YINI in under a minute</h2>
-            <blockquote>
-                This quick test uses the YINI CLI and requires Node.js and a
-                terminal.
-            </blockquote>
+            <div
+                class="flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+            >
+                <div>
+                    <h2>⚡ Try YINI in under a minute</h2>
+                    <blockquote>
+                        This quick test uses the YINI CLI and requires Node.js
+                        and a terminal.
+                    </blockquote>
+                </div>
+                <img
+                    src="/gfx/YINI-mascot-lying-down.svg"
+                    alt="YINI mascot"
+                    class="mx-auto my-0 h-36 w-auto shrink-0 py-0"
+                />
+            </div>
             <ul class="space-y-6">
                 <li>
                     Save the two lines below as <code>config.yini</code>: <i

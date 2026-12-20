@@ -106,68 +106,81 @@ const statusIcon = (status: EcosystemStatus) => {
     fullBleedClass="yini-features"
 >
     <Fragment slot="before-full-bleed">
-        <section class="mx-auto max-w-5xl px-4 py-2 text-center">
-            <!-- <h1 class="text-3xl font-semibold tracking-tight md:text-5xl">
-            {CONFIG.text.headline}
-        </h1> -->
-            {/* HERO: Headline */}
-            <RandomHeadlineH1 headlines={CONFIG.text.headline} client:load />
+        <section
+            class="mx-auto max-w-5xl px-4 py-2 text-center lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8"
+        >
+            <div class="prose-h1:mb-5">
+                <!-- <h1 class="text-3xl font-semibold tracking-tight md:text-5xl">
+                {CONFIG.text.headline}
+            </h1> -->
+                {/* HERO: Headline */}
+                <RandomHeadlineH1
+                    headlines={CONFIG.text.headline}
+                    client:load
+                />
 
-            <div class="pb-8">
                 <!-- {getDayOfMonth() % 5 === 0 && <GitHubSocialProof />} -->
                 <div
-                    class="mb-8 text-sm font-medium tracking-[0.06em] text-slate-500"
+                    class="mb-3 text-sm font-medium tracking-[0.06em] text-slate-500"
                 >
                     {CONFIG.text.heroCredibilityLine}
                 </div>
 
-                <p class="mt-3 text-base md:text-lg">
+                <p class="my-0 text-base md:text-lg">
                     {/* HERO: Elevator pitch */}
                     {CONFIG.text.elevatorPitch}
                 </p>
+
+                <div
+                    class="mt-5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 md:text-base dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                    {/* Positioning line */}
+                    <span class="ml-1"
+                        >Looks like INI, handles structure like JSON — without
+                        YAML's indentation pitfalls.</span
+                    >
+                </div>
+
+                <div
+                    class="mt-5 flex flex-wrap items-center justify-center gap-3 pb-4"
+                >
+                    <a
+                        href={CONFIG.siteLinks.hero.getStarted.url}
+                        class="btn btn-primary"
+                    >
+                        Get Started
+                    </a>
+                    <a
+                        href={CONFIG.siteLinks.hero.playground.url}
+                        class="btn btn-secondary"
+                    >
+                        Playground
+                    </a>
+                    <a
+                        href={CONFIG.urls.external.gitHub.yiniSpec}
+                        class="btn btn-tertiary inline-flex items-center gap-1.5 whitespace-nowrap"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <img
+                            src="/gfx/icons/mark-github-24.svg"
+                            alt=""
+                            width="16"
+                            height="16"
+                            class="shrink-0 opacity-70 dark:invert"
+                        />
+                        <span>GitHub ↗</span>
+                    </a>
+                </div>
             </div>
 
-            <div
-                class="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 py-3 text-sm text-slate-700 md:text-base dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-            >
-                {/* Positioning line */}
-                <span class="ml-1"
-                    >Looks like INI, handles structure like JSON — without
-                    YAML's indentation pitfalls.</span
-                >
-            </div>
-
-            <div
-                class="mt-6 flex flex-wrap items-center justify-center gap-3 pt-6 pb-4"
-            >
-                <a
-                    href={CONFIG.siteLinks.hero.getStarted.url}
-                    class="btn btn-primary"
-                >
-                    Get Started
-                </a>
-                <a
-                    href={CONFIG.siteLinks.hero.playground.url}
-                    class="btn btn-secondary"
-                >
-                    Playground
-                </a>
-                <a
-                    href={CONFIG.urls.external.gitHub.yiniSpec}
-                    class="btn btn-tertiary inline-flex items-center gap-1.5 whitespace-nowrap"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    <img
-                        src="/gfx/icons/mark-github-24.svg"
-                        alt=""
-                        width="16"
-                        height="16"
-                        class="shrink-0 opacity-70 dark:invert"
-                    />
-                    <span>GitHub ↗</span>
-                </a>
-            </div>
+            <img
+                src="/gfx/YINI-mascot-sitting.svg"
+                alt="YINI mascot"
+                width="1254"
+                height="1254"
+                class="mx-auto mt-4 mb-0 h-auto w-36 lg:m-0 lg:w-48 lg:-translate-x-5 lg:-translate-y-3 xl:w-60"
+            />
         </section>
 
         <section class="">
