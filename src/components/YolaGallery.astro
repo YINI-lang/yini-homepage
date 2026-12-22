@@ -1,0 +1,56 @@
+---
+const illustrations = [
+    {
+        title: 'Yola — Classic',
+        src: '/gfx/yini-yola-lying-down.svg',
+        alt: 'Yola lying down',
+    },
+    {
+        title: 'Yola — Sitting',
+        src: '/gfx/yini-yola-sitting.svg',
+        alt: 'Yola sitting',
+    },
+    {
+        title: 'Yola — Thumbs-up',
+        src: '/gfx/yini-yola-thumbs-up.svg',
+        alt: 'Yola giving a thumbs-up',
+    },
+    {
+        title: 'Yola — Thoughtful',
+        src: '/gfx/yini-yola-thoughtful-standing.svg',
+        alt: 'Yola standing with a thoughtful expression',
+    },
+    {
+        title: 'Yola — Face Icon',
+        src: '/gfx/yini-yola-face-icon.svg',
+        alt: 'Illustrated icon of Yola’s face',
+    },
+]
+---
+
+<div class="not-prose my-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {
+        illustrations.map(({ title, src, alt }) => (
+            <section class="flex flex-col rounded border border-slate-200 bg-white p-5 [.dark_&]:border-slate-700 [.dark_&]:bg-slate-900">
+                <h3 class="mb-3 text-lg font-semibold text-slate-900 [.dark_&]:text-slate-100">
+                    {title}
+                </h3>
+                <div class="mb-4 flex h-44 items-center justify-center rounded border border-slate-200 bg-slate-50 p-3 [.dark_&]:border-slate-700 [.dark_&]:bg-slate-950">
+                    <img
+                        src={src}
+                        alt={alt}
+                        class="h-full w-full object-contain"
+                    />
+                </div>
+                <a
+                    href={src}
+                    download
+                    aria-label={`Download ${title} as SVG`}
+                    class="btn btn-primary mt-auto self-start"
+                >
+                    SVG
+                </a>
+            </section>
+        ))
+    }
+</div>

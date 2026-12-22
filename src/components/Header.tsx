@@ -507,11 +507,18 @@ export default function Header({ isProd }: HeaderProps) {
                     <ul className="space-y-2 pl-4">
                         <li>
                             <a
-                                href={CONFIG.urls.external.gitHub.yiniOrg}
+                                href={CONFIG.urls.external.gitHub.yiniSpec}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={cssClasses}>
-                                YINI Project on GitHub ↗
+                                className={`${cssClasses} inline-flex items-center gap-1.5`}>
+                                <img
+                                    src="/gfx/icons/mark-github-24.svg"
+                                    alt=""
+                                    width="16"
+                                    height="16"
+                                    className="shrink-0 opacity-70 dark:invert"
+                                />
+                                <span>GitHub ↗</span>
                             </a>
                         </li>
                         <li>

@@ -544,13 +544,20 @@ const isExamplesPage =
                                 <li>
                                     <a
                                         href={CONFIG.urls.external.gitHub
-                                            .yiniOrg}
-                                        class="sidebar-link"
+                                            .yiniSpec}
+                                        class="sidebar-link inline-flex items-center gap-1.5"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         onclick="trackClick('Ext. Link Clicked: Mobile Menu')"
                                     >
-                                        YINI Project on GitHub ↗
+                                        <img
+                                            src="/gfx/icons/mark-github-24.svg"
+                                            alt=""
+                                            width="16"
+                                            height="16"
+                                            class="shrink-0 opacity-70 dark:invert"
+                                        />
+                                        <span>GitHub ↗</span>
                                     </a>
                                 </li>
                                 <li>

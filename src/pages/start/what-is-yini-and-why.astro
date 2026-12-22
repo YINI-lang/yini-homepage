@@ -79,7 +79,7 @@ const { explore } = await getBlogHighlights()
                         alt=""
                         width="16"
                         height="16"
-                        class="shrink-0 opacity-70 dark:invert"
+                        class="not-prose shrink-0 opacity-70 dark:invert"
                     />
                     <span>GitHub ↗</span>
                 </a>
@@ -447,13 +447,20 @@ name = "Hello"`}</code></pre>
                 </a>
 
                 <a
-                    href={CONFIG.urls.external.gitHub.yiniOrg}
+                    href={CONFIG.urls.external.gitHub.yiniSpec}
                     target="_blank"
                     rel="noopener noreferrer"
                     onclick="trackClick('gitHub.yiniOrgCtaClicked')"
-                    class="inline-block underline"
+                    class="inline-flex items-center gap-1.5 underline"
                 >
-                    View on GitHub ↗
+                    <img
+                        src="/gfx/icons/mark-github-24.svg"
+                        alt=""
+                        width="16"
+                        height="16"
+                        class="not-prose shrink-0 opacity-70 dark:invert"
+                    />
+                    <span>GitHub ↗</span>
                 </a>
             </div>
         </section>
@@ -750,9 +757,17 @@ maxBodyKb = 512`}</code></pre>
                         href={CONFIG.urls.external.gitHub.yiniSpec}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="text-slate-300 no-underline hover:text-sky-300 hover:underline"
-                        >YINI Project on GitHub ↗</a
+                        class="inline-flex items-center gap-1.5 text-slate-300 no-underline hover:text-sky-300 hover:underline"
                     >
+                        <img
+                            src="/gfx/icons/mark-github-24.svg"
+                            alt=""
+                            width="16"
+                            height="16"
+                            class="not-prose shrink-0 opacity-70 dark:invert"
+                        />
+                        <span>GitHub ↗</span>
+                    </a>
                     <p class="mt-2">Official GitHub page.</p>
                 </li>
             </ul>
