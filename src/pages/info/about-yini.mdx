@@ -4,6 +4,7 @@ description: About the YINI settings and configuration format.
 ---
 
 import PageEndingLinks from '../../components/PageEndingLinks.astro'
+import CONFIG from '../../config/conf'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 
 <BaseLayout headTitle={frontmatter.title} headDescription={frontmatter.description}>
@@ -26,6 +27,22 @@ YINI is a practical evolution of classic INI: retaining the familiar, lightweigh
 The format's syntax and behavior are formally defined in the **YINI Specification**, which provides a stable and consistent foundation for implementations.
 
 YINI is created and maintained by **Marko K. Seppänen** as an open-source project under the **YINI-lang** GitHub organization, with ongoing refinement, tooling, and community contributions.
+
+## Project status
+
+| Component | Status |
+| --- | --- |
+| [YINI specification](/refs/specification) and its [ANTLR grammar](/refs/specification#165-formal-grammar) | Release candidates |
+| [TypeScript / JavaScript parser](/tools/yini-parser-ts) | Primary implementation |
+| [Python parser](/tools/yini-parser-python) | Release candidate |
+| [Go parser](/tools/yini-parser-go) | Beta |
+| [YINI CLI](/tools/yini-cli), [syntax highlighting](/refs/yini-faq#q---is-syntax-highlighting-available), and [compatibility test suite](/tools/yini-test-suite) | Available |
+
+The [YINI FAQ](/refs/yini-faq#q---is-yini-production-ready) discusses release readiness. See the [cheat sheet](/refs/yini-cheat-sheet), [code examples](/learn-yini/examples/), and [demo apps](/tools/yini-parsers#yini-demo-apps) to explore the format.
+
+## Contribute
+
+Try YINI with the [Playground](/playground) or [install its tools](/use-yini/get-yini-tools). To report an issue or contribute code, find the relevant repository in the <a href={CONFIG.urls.external.gitHub.yiniOrg}>YINI GitHub organization ↗</a>.
 
 ---
 

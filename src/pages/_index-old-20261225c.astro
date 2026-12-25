@@ -1,0 +1,363 @@
+﻿---
+import BlogPostHighlights from '../components/blog/BlogPostHighlights'
+import CollapsibleSection from '../components/CollapsibleSection.astro'
+import YINIExample from '../components/YINIExample.astro'
+import CONFIG from '../config/conf'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { getBlogHighlights } from '../lib/blog-highlights'
+
+const { latest } = await getBlogHighlights()
+const { hero, navMenu } = CONFIG.siteLinks
+const { learnYini, metaInfo, refs, tools, useYini } = navMenu
+const { gitHub } = CONFIG.urls.external
+
+const shortcuts = [
+    { label: 'Cheat Sheet', href: refs.cheatSheet.url },
+    { label: 'Examples', href: hero.examples.url },
+    { label: 'Parsers', href: useYini.yiniParsers.url },
+    { label: 'CLI', href: tools.yiniCli.url },
+    { label: 'Specification', href: refs.spec.url },
+    { label: 'Build a parser', href: '#build-a-yini-parser' },
+]
+
+const resourceGroups = [
+    {
+        title: 'Learn YINI',
+        links: [
+            { label: 'Quick Tutorial', href: hero.tutorial.url },
+            {
+                label: 'Learn the YINI Format',
+                href: learnYini.learnYiniFormat.url,
+            },
+            { label: 'Code Examples', href: hero.examples.url },
+        ],
+    },
+    {
+        title: 'Use YINI',
+        links: [
+            { label: 'Get Started with the CLI', href: hero.getStarted.url },
+            { label: 'Find a Parser', href: useYini.yiniParsers.url },
+            { label: 'Get YINI Tools', href: useYini.getYINITools.url },
+        ],
+    },
+    {
+        title: 'Look something up',
+        links: [
+            { label: 'Cheat Sheet', href: refs.cheatSheet.url },
+            { label: 'CLI Manual', href: '/tools/yini-cli/manual' },
+            { label: 'FAQ', href: refs.faq.url },
+            { label: 'Specification', href: refs.spec.url },
+        ],
+    },
+]
+
+const example = `^ App
+name = "My App"
+debug = false
+features = ["search", "dark-mode"]
+
+    ^^ Server
+    host = "localhost"
+    port = 8080`
+
+const exampleJson = `{
+  "App": {
+    "name": "My App",
+    "debug": false,
+    "features": ["search", "dark-mode"],
+    "Server": {
+      "host": "localhost",
+      "port": 8080
+    }
+  }
+}`
+---
+
+<BaseLayout
+    headTitle={CONFIG.text.mainPage.headTitle}
+    headDescription={CONFIG.text.mainPage.headDescription}
+    fullBleedClass="yini-features"
+>
+    <Fragment slot="before-full-bleed">
+        <section
+            aria-labelledby="home-title"
+            class="relative grid items-center gap-x-8 lg:grid-cols-[minmax(0,1fr)_auto]"
+        >
+            <div>
+                <h1
+                    id="home-title"
+                    class="mb-4 max-w-[24ch] pr-16 text-3xl font-semibold tracking-tight sm:pr-24 sm:text-4xl lg:pr-0 xl:text-5xl"
+                >
+                    YINI is a human-friendly configuration format
+                </h1>
+                <p class="my-0 max-w-prose text-lg">
+                    Write application settings in a text file with simple
+                    key-value pairs, nested sections, and comments. YINI uses
+                    visible section markers and clear rules for how tools read
+                    the file.
+                </p>
+                <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+                    <a href={hero.playground.url} class="btn btn-primary">
+                        Try YINI Online
+                    </a>
+                    <a href={hero.getStarted.url} class="btn btn-secondary">
+                        Get Started
+                    </a>
+                    <a href={gitHub.yiniSpec} class="btn btn-tertiary">
+                        GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+            <img
+                src="/gfx/yini-yola-sitting.svg"
+                alt="Yola, the YINI mascot"
+                width="1254"
+                height="1254"
+                class="absolute top-0 right-0 my-0 h-auto w-14 sm:w-20 lg:static lg:w-36 xl:w-48"
+            />
+        </section>
+
+        <nav
+            aria-label="YINI quick links"
+            class="my-7 border-y border-slate-200 py-3 dark:border-slate-700"
+        >
+            <ul
+                class="not-prose m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-sm font-medium"
+            >
+                {
+                    shortcuts.map(({ label, href }) => (
+                        <li>
+                            <a href={href}>{label}</a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
+
+        <section aria-labelledby="home-example" class="mb-8">
+            <h2 id="home-example">What does YINI look like?</h2>
+            <div
+                class="grid gap-x-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
+            >
+                <div class="min-w-0">
+                    <YINIExample code={example} />
+                    <CollapsibleSection summary="Show JSON output">
+                        <pre
+                            class="m-0"><code class="language-json">{exampleJson}</code></pre>
+                    </CollapsibleSection>
+                </div>
+                <div>
+                    <p class="mt-0">
+                        <code>^ App</code> starts a section. Two markers in
+                        <code>^^ Server</code> put that section inside
+                        <code>App</code>. Indentation helps people read the
+                        file. The number of markers sets the nesting level.
+                    </p>
+                    <p>
+                        Change the port or add a feature in the Playground to
+                        see how the output changes.
+                    </p>
+                    <p class="mb-0">
+                        <a href={hero.examples.url}
+                            >Explore more YINI examples</a
+                        >
+                    </p>
+                </div>
+            </div>
+        </section>
+    </Fragment>
+
+    <Fragment slot="full-bleed">
+        <section aria-labelledby="home-benefits" class="py-7">
+            <h2 id="home-benefits" class="mt-0">Why use YINI?</h2>
+            <dl
+                class="my-0 grid gap-x-8 gap-y-4 sm:grid-cols-2 [&_dd]:my-0 [&_dd]:pl-0 [&_dt]:mt-0"
+            >
+                <div>
+                    <dt>Settings you can read and edit</dt>
+                    <dd>
+                        Use <code>key = value</code> settings and leave comments next
+                        to the settings they explain.
+                    </dd>
+                </div>
+                <div>
+                    <dt>Clear section structure</dt>
+                    <dd>
+                        Section markers show which settings belong together.
+                        Changing indentation leaves the structure intact.
+                    </dd>
+                </div>
+                <div>
+                    <dt>Values that fit the setting</dt>
+                    <dd>
+                        Use strings, numbers, booleans, lists, and inline
+                        objects to describe your settings.
+                    </dd>
+                </div>
+                <div>
+                    <dt>Defined parsing rules</dt>
+                    <dd>
+                        The specification describes how tools should read a file
+                        and when they should reject it.
+                    </dd>
+                </div>
+            </dl>
+            <p class="mb-0 flex flex-wrap gap-x-5 gap-y-2">
+                <a href={navMenu.start.whatIsYINIAndWhy.url}>Why YINI exists</a>
+                <a href="/comparisons/">Compare configuration formats</a>
+            </p>
+        </section>
+    </Fragment>
+
+    <Fragment slot="after-full-bleed">
+        <section aria-labelledby="home-resources">
+            <h2 id="home-resources">What would you like to do?</h2>
+            <div class="grid gap-3 sm:grid-cols-3">
+                {
+                    resourceGroups.map(({ title, links }) => (
+                        <div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
+                            <h3 class="m-0 text-base">{title}</h3>
+                            <ul class="not-prose mt-2 mb-0 list-none space-y-1.5 p-0 text-sm">
+                                {links.map(({ label, href }) => (
+                                    <li>
+                                        <a href={href}>{label}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
+
+        <section aria-labelledby="home-adopt">
+            <h2 id="home-adopt">Use YINI in your project</h2>
+            <p>
+                Try YINI with one file your team edits by hand, such as settings
+                for an app, a script, or a build tool. Choose how your project
+                will read it.
+            </p>
+            <h3>Load settings in your application</h3>
+            <ul>
+                <li>
+                    <a href={tools.parserTS.url}>TypeScript / JavaScript</a> is the
+                    primary parser implementation.
+                </li>
+                <li>
+                    The <a href={tools.parserPython.url}>Python parser</a> is a release
+                    candidate.
+                </li>
+                <li>
+                    The <a href={tools.parserGo.url}>Go parser</a> is in beta.
+                </li>
+            </ul>
+
+            <hr />
+
+            <h3>Validate or convert files with the CLI</h3>
+            <p>
+                Use the <a href={tools.yiniCli.url}>YINI CLI</a> to check and inspect
+                files from the command line. If your application already reads JSON,
+                you can convert YINI to JSON during your build. You can also <a
+                    href="/use-yini/ci-with-yini-cli"
+                    >validate YINI files in CI</a
+                >.
+            </p>
+
+            <aside
+                class="rounded-lg border border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-700 dark:bg-slate-900"
+            >
+                <h3 class="mt-0">This website uses YINI</h3>
+                <p class="my-2">
+                    This site keeps shared text, navigation links, and site
+                    information in
+                    <a
+                        href={`${gitHub.yiniHomepage}/blob/main/site-config.yini`}
+                        ><code>site-config.yini</code>&nbsp;↗</a
+                    >. The YINI CLI converts it to JSON before Astro builds the
+                    site.
+                </p>
+                <ol
+                    aria-label="How the site builds"
+                    class="not-prose my-3 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0 text-sm"
+                >
+                    <li><code>site-config.yini</code></li>
+                    <li><span aria-hidden="true">→ </span>YINI CLI</li>
+                    <li>
+                        <span aria-hidden="true">→ </span><code
+                            >site-config.json</code
+                        >
+                    </li>
+                    <li><span aria-hidden="true">→ </span>Astro build</li>
+                </ol>
+                <a href="/use-yini/ci-with-yini-cli#how-this-website-uses-yini"
+                    >See how the build works</a
+                >
+            </aside>
+        </section>
+
+        <section aria-labelledby="build-a-yini-parser">
+            <h2 id="build-a-yini-parser" class="scroll-mt-24">
+                Build a YINI parser
+            </h2>
+            <p>
+                To add YINI support to another language or tool, start with the
+                rules that every parser should follow.
+            </p>
+            <ol>
+                <li>
+                    <a href={refs.spec.url}>Read the specification.</a> It defines
+                    the required behavior, including the rules for strict and lenient
+                    parsing.
+                </li>
+                <li>
+                    <a href={`${refs.spec.url}#165-formal-grammar`}
+                        >Explore the ANTLR grammar.</a
+                    >
+                    Use it as a reference for syntax and follow the specification
+                    for validation rules such as duplicate names and section nesting.
+                </li>
+                <li>
+                    <a href={tools.yiniTestSuite.url}
+                        >Run the YINI Test Suite.</a
+                    >
+                    Check that your parser accepts valid input, rejects invalid input,
+                    and returns the expected data.
+                </li>
+            </ol>
+            <p class="flex flex-wrap gap-x-5 gap-y-2">
+                <a href={useYini.yiniParsers.url}>See existing YINI parsers</a>
+                <a href={gitHub.yiniOrg}>Explore the YINI repositories ↗</a>
+            </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="home-status">
+            <h2 id="home-status">Project status and contributing</h2>
+            <p>
+                YINI is open source. The specification is a release candidate.
+                If you're evaluating it for a project, check the status of the
+                parser you plan to use and test it with your own configuration.
+            </p>
+            <p class="flex flex-wrap gap-x-5 gap-y-2">
+                <a href={`${metaInfo.about.url}#project-status`}
+                    >Check project status</a
+                >
+                <a href={refs.faq.url}>Read the FAQ</a>
+                <a href={`${metaInfo.about.url}#contribute`}
+                    >Report an issue or contribute</a
+                >
+            </p>
+        </section>
+
+        <hr />
+
+        <BlogPostHighlights
+            variant="latest"
+            initialPosts={latest}
+            client:load
+        />
+    </Fragment>
+</BaseLayout>

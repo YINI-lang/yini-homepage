@@ -2,6 +2,7 @@
 // import GitHubSocialProof from '../../components/GitHubSocialProof.astro'
 import BlogPostHighlights from '../../components/blog/BlogPostHighlights'
 import CollapsibleSection from '../../components/CollapsibleSection.astro'
+import ConfigFormatComparison from '../../components/ConfigFormatComparison.astro'
 import CONFIG from '../../config/conf'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { getBlogHighlights } from '../../lib/blog-highlights'
@@ -198,14 +199,6 @@ const { explore } = await getBlogHighlights()
                 configuration syntax, explicit nested sections, useful data
                 types, indentation-insensitive structure, and predictable
                 parsing rules.
-            </p>
-            <p>
-                The goal is not to replace every configuration format. YINI is
-                intentionally JSON-friendly: JSON remains a strong choice for
-                APIs, generated output, data exchange, and many existing tools.
-                YINI focuses on human-authored configuration, and the CLI can
-                convert YINI files to JSON when JSON is the better format for
-                the next step.
             </p>
             <p>
                 It is especially suitable for local or internal settings/config
@@ -466,17 +459,27 @@ name = "Hello"`}</code></pre>
         </section>
 
         <section class="my-6">
-            <h2>⚖️ Quick comparison</h2>
+            <h2 id="comparison">⚖️ Quick comparison</h2>
 
-            <h3>JSON vs YINI</h3>
-            <p>JSON can become harder to read and maintain as files grow.</p>
+            <ConfigFormatComparison />
+
             <p>
-                YINI allows comments directly in the file and uses explicit
-                section markers for structure.
+                Read more about the <a
+                    href="/refs/rationale#relationship-to-other-formats"
+                    >design trade-offs behind YINI</a
+                >.
+            </p>
+
+            <h3 id="comparison-examples">Side-by-side examples</h3>
+
+            <h4>JSON vs YINI</h4>
+            <p>
+                JSON uses braces for objects. YINI uses section markers to
+                organize settings and allows comments in the file.
             </p>
 
             <CollapsibleSection summary="Show JSON and YINI examples">
-                <h3>JSON:</h3>
+                <p><strong>JSON</strong></p>
                 <pre><code class="language-json">{`{
   "Service": {
     "id": "aurora-gateway",
@@ -500,14 +503,11 @@ name = "Hello"`}</code></pre>
           "secret": "****"
         }
       ]
-    },
-    "_comment": "JSON can't do comments; people add fields like this (or separate docs)."
+    }
   }
 }`}</code></pre>
 
-                <h3 class="pt-4">Here is the same config in YINI</h3>
-
-                <h3>YINI:</h3>
+                <p><strong>YINI</strong></p>
                 <pre><code class="language-yini">{`/* Aurora Gateway service configuration (human-edited) */
 
 ^ Service
@@ -530,28 +530,26 @@ targets = [
 
             <hr />
 
-            <h3>YAML vs YINI</h3>
+            <h4>YAML vs YINI</h4>
             <p>
-                YAML can be sensitive to indentation and whitespace mistakes.
-                YINI uses explicit section markers instead of indentation to
-                define hierarchy.
+                YAML block mappings use indentation to define nesting. YINI uses
+                explicit section markers to define hierarchy.
             </p>
 
             <CollapsibleSection summary="Show YAML and YINI examples">
-                <h3>YAML:</h3>
-                <pre><code class="language-yaml">{`# One stray indent (whitespace) changes the structure
+                <p><strong>YAML</strong></p>
+                <pre><code class="language-yaml">{`# Indentation defines the nesting in this block mapping
 
-app:
-  name: My App
-  server:
-    host: 127.0.0.1
+App:
+  name: "My App"
+  Server:
+    host: "127.0.0.1"
     port: 8080
-   allowedOrigins:   # <- off by one indent (hard to spot)
-    - https://myapp.com
-    - "http://localhost:3000"`}</code></pre>
+    allowedOrigins:
+      - "https://myapp.com"
+      - "http://localhost:3000"`}</code></pre>
 
-                <h3>Here is the same config in YINI</h3>
-                <h3>YINI:</h3>
+                <p><strong>YINI</strong></p>
                 <pre><code class="language-yini">{`# Structure is defined by markers; indentation is optional
 
 ^ App
@@ -562,15 +560,11 @@ host = "127.0.0.1"
 port = 8080
 allowedOrigins = ["https://myapp.com", "http://localhost:3000"]
 `}</code></pre>
-                <p>
-                    <strong>Point:</strong> In YINI the hierarchy is signaled by markers,
-                    not whitespace.
-                </p>
             </CollapsibleSection>
 
             <hr />
 
-            <h3>XML vs YINI</h3>
+            <h4>XML vs YINI</h4>
             <p>
                 XML can represent structured configuration with elements and
                 attributes. This example uses nested elements; YINI expresses
@@ -578,7 +572,7 @@ allowedOrigins = ["https://myapp.com", "http://localhost:3000"]
             </p>
 
             <CollapsibleSection summary="Show XML and YINI examples">
-                <h3>XML:</h3>
+                <p><strong>XML</strong></p>
                 <pre><code class="language-xml">{`<Service>
     <id>aurora-gateway</id>
     <environment>prod</environment>
@@ -589,7 +583,7 @@ allowedOrigins = ["https://myapp.com", "http://localhost:3000"]
     </Limits>
 </Service>`}</code></pre>
 
-                <h3>YINI:</h3>
+                <p><strong>YINI</strong></p>
                 <pre><code class="language-yini">{`^ Service
 id = "aurora-gateway"
 environment = "prod"
@@ -602,7 +596,7 @@ maxBodyKb = 512`}</code></pre>
 
             <hr />
 
-            <h3>TOML vs YINI</h3>
+            <h4>TOML vs YINI</h4>
             <p>
                 Both formats support comments and structured configuration. TOML
                 names nested tables with dotted paths; YINI uses repeated
@@ -610,7 +604,7 @@ maxBodyKb = 512`}</code></pre>
             </p>
 
             <CollapsibleSection summary="Show TOML and YINI examples">
-                <h3>TOML:</h3>
+                <p><strong>TOML</strong></p>
                 <pre><code class="language-toml">{`[Service]
 id = "aurora-gateway"
 environment = "prod"
@@ -620,7 +614,7 @@ requestsPerMinute = 1200
 burst = 60
 maxBodyKb = 512`}</code></pre>
 
-                <h3>YINI:</h3>
+                <p><strong>YINI</strong></p>
                 <pre><code class="language-yini">{`^ Service
 id = "aurora-gateway"
 environment = "prod"
@@ -633,7 +627,7 @@ maxBodyKb = 512`}</code></pre>
         </section>
 
         <section class="my-6">
-            <h2>🧪 Real example</h2>
+            <h2 id="real-example">🧪 Real example</h2>
             <h3>YINI code:</h3>
             <p>
                 <a href="/samples/settings.yini.png"
@@ -652,7 +646,8 @@ maxBodyKb = 512`}</code></pre>
             </p>
 
             <p class="mt-2 text-sm text-slate-500">
-                This example uses features from the official YINI specification.
+                The JSON below is the result of parsing this file in lenient
+                mode.
             </p>
 
             <CollapsibleSection summary="Show parsed JSON">

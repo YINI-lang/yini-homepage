@@ -1,0 +1,117 @@
+---
+interface Props {
+    showExamples?: boolean
+}
+
+const { showExamples = false } = Astro.props
+
+const formats = [
+    {
+        name: 'YINI',
+        example: `^ app
+^^ server
+port = 8080`,
+        grouping: 'Use ^ for a group and ^^ for a group inside it.',
+        comments: 'Use # or // for a line, or /* ... */ for a block.',
+    },
+    {
+        name: 'INI',
+        example: `[app.server]
+port = 8080`,
+        grouping:
+            'Put section names in brackets. A dot is usually part of the section name.',
+        comments: 'Depends on the tool. Many accept # or a semicolon.',
+    },
+    {
+        name: 'JSON',
+        example: `{
+  "app": {
+    "server": {
+      "port": 8080
+    }
+  }
+}`,
+        grouping: 'Put each group inside curly braces.',
+        comments: 'Standard JSON has no comments.',
+    },
+    {
+        name: 'YAML',
+        example: `app:
+  server:
+    port: 8080`,
+        grouping:
+            'Use spaces at the start of a line to show which group it belongs to.',
+        comments: 'Start a comment with #.',
+    },
+    {
+        name: 'TOML',
+        example: `[app.server]
+port = 8080`,
+        grouping:
+            'Use dots in a section name to place one group inside another.',
+        comments: 'Start a comment with #.',
+    },
+    {
+        name: 'XML',
+        example: `<app>
+  <server>
+    <port>8080</port>
+  </server>
+</app>`,
+        grouping: 'Wrap each group in opening and closing tags.',
+        comments: 'Put a comment between <!-- and -->.',
+    },
+]
+---
+
+{
+    showExamples && (
+        <>
+            <h2>One setting in six formats</h2>
+            <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {formats.map(({ name, example }) => (
+                    <section class="min-w-0 rounded-lg border border-slate-200 p-3 dark:border-slate-700">
+                        <h3 class="mt-0 mb-2 text-base">{name}</h3>
+                        <pre class="m-0 whitespace-normal">
+                            <code class="block whitespace-pre">{example}</code>
+                        </pre>
+                    </section>
+                ))}
+            </div>
+            <p>
+                The INI and TOML examples look identical. In many INI tools,
+                <code>app.server</code> is one section name. In TOML, it means a
+                <code>server</code> group inside <code>app</code>.
+            </p>
+            <h2 id="at-a-glance">At a glance</h2>
+        </>
+    )
+}
+
+<div class="overflow-x-auto">
+    <table
+        class="w-full table-fixed wrap-anywhere max-sm:text-xs max-sm:[&_td]:px-1.5 max-sm:[&_th]:px-1.5"
+    >
+        <caption class="sr-only">
+            How each format groups settings and lets you leave notes
+        </caption>
+        <thead>
+            <tr>
+                <th scope="col" class="w-[18%] sm:w-[12%]">Format</th>
+                <th scope="col">How you group settings</th>
+                <th scope="col">How you leave notes</th>
+            </tr>
+        </thead>
+        <tbody class="[&_th]:align-top">
+            {
+                formats.map(({ name, grouping, comments }) => (
+                    <tr>
+                        <th scope="row">{name}</th>
+                        <td>{grouping}</td>
+                        <td>{comments}</td>
+                    </tr>
+                ))
+            }
+        </tbody>
+    </table>
+</div>

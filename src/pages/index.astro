@@ -1,103 +1,117 @@
----
-// src/pages/index.astro
+﻿---
 import BlogPostHighlights from '../components/blog/BlogPostHighlights'
 import CollapsibleSection from '../components/CollapsibleSection.astro'
-import DivStatusBadges from '../components/DivStatusBadges.astro'
-// import GitHubSocialProof from '../components/GitHubSocialProof.astro'
-import { RandomHeadlineH1 } from '../components/RandomHeadline'
+import YINIExample from '../components/YINIExample.astro'
 import CONFIG from '../config/conf'
+import { toolCards } from '../config/tool-cards'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { getBlogHighlights } from '../lib/blog-highlights'
-import { getDayOfMonth } from '../utils/date'
 
 const { latest } = await getBlogHighlights()
+const { hero, navMenu } = CONFIG.siteLinks
+const { learnYini, metaInfo, refs, tools, useYini } = navMenu
+const { gitHub, useIt } = CONFIG.urls.external
 
-/*
-    NOTE: This page is the main front door to the project.
-    - Its job is to help different kinds of visitors quickly understand:
+const getTargetYiniSpec = (packageUrl: string) =>
+    toolCards.find(({ links }) => links.some(({ href }) => href === packageUrl))
+        ?.targetYiniSpec
 
-    1. What YINI is
-    2. What kind of project it is
-    3. Where to go next
+const pythonParserSpec = getTargetYiniSpec(useIt.pypiYiniParser)
+const goParserSpec = getTargetYiniSpec(useIt.goPackagesYiniParser)
+const specChipClass =
+    'inline-block rounded-full bg-sky-700 px-2.5 py-0.5 text-xs/5 font-medium text-white dark:bg-cyan-900 dark:text-cyan-100'
 
-    Wording here should not be too promotional. It should be shorter and more neutral than on a ads landing page.
-*/
+const shortcuts = [
+    { label: 'Cheat Sheet', href: refs.cheatSheet.url },
+    { label: 'Examples', href: hero.examples.url },
+    { label: 'Parsers', href: useYini.yiniParsers.url },
+    { label: 'CLI', href: tools.yiniCli.url },
+    { label: 'Specification', href: refs.spec.url },
+    // { label: 'Build a parser', href: '#build-a-yini-parser' },
+]
 
-type EcosystemStatus = 'done' | 'inprogress' | 'planned' | '' | null
-
-export interface EcosystemCell {
-    label: string | null
-    status: EcosystemStatus
-    href?: string
-}
-
-export interface EcosystemRow {
-    core: EcosystemCell
-    impl: EcosystemCell
-    adopt: EcosystemCell
-}
-
-export type EcosystemMatrix = EcosystemRow[]
-
-const rows: EcosystemMatrix = [
+const resourceGroups = [
     {
-        core: { label: 'Language Specification (RC)', status: 'done' },
-        impl: { label: null, status: null },
-        adopt: { label: null, status: null },
+        title: 'Learn YINI',
+        links: [
+            { label: 'Quick Tutorial', href: hero.tutorial.url },
+            {
+                label: 'Learn the YINI Format',
+                href: learnYini.learnYiniFormat.url,
+            },
+            { label: 'Code Examples', href: hero.examples.url },
+        ],
     },
     {
-        core: {
-            label: 'Parsing Rules (Lenient & Strict) (RC)',
-            status: 'done',
-        },
-        impl: { label: 'TypeScript Parser (Primary)', status: 'done' },
-        adopt: { label: null, status: null },
+        title: 'Use YINI',
+        links: [
+            { label: 'Get Started with the CLI', href: hero.getStarted.url },
+            { label: 'Find a Parser', href: useYini.yiniParsers.url },
+            { label: 'Get YINI Tools', href: useYini.getYINITools.url },
+        ],
     },
     {
-        core: { label: 'Formal Grammar (ANTLR) (RC)', status: 'done' },
-        impl: { label: 'CLI Tool (Parse & Convert YINI)', status: 'done' },
-        adopt: { label: 'Homepage & Docs', status: 'done' },
-    },
-    {
-        core: { label: null, status: null },
-        impl: {
-            label: 'YINI Syntax Highlighting (Stable; targets YINI Spec RC 6; released on Visual Studio Marketplace)',
-            status: 'done',
-            href: CONFIG.urls.external.useIt.vsMarketplaceYiniSyntax,
-        },
-        adopt: { label: 'Cheat Sheet (Quick Syntax Guide)', status: 'done' },
-    },
-    {
-        core: { label: null, status: null },
-        impl: {
-            label: 'YINI Test Suite / Parser Compatibility Tests',
-            status: 'done',
-        },
-        adopt: { label: 'Example Projects', status: 'done' },
-    },
-    {
-        core: { label: null, status: null },
-        impl: { label: 'Python Parser (RC)', status: 'done' },
-        adopt: { label: null, status: null },
-    },
-    {
-        core: { label: null, status: null },
-        impl: {
-            label: 'Go Parser (Beta)',
-            status: 'inprogress',
-            href: CONFIG.siteLinks.navMenu.tools.parserGo.url,
-        },
-        adopt: { label: null, status: null },
+        title: 'Look something up',
+        links: [
+            { label: 'Cheat Sheet', href: refs.cheatSheet.url },
+            { label: 'CLI Manual', href: '/tools/yini-cli/manual' },
+            { label: 'FAQ', href: refs.faq.url },
+            { label: 'Specification', href: refs.spec.url },
+        ],
     },
 ]
 
-const statusIcon = (status: EcosystemStatus) => {
-    if (status === 'done') return '✔'
-    if (status === 'inprogress') return '◐'
-    if (status === 'planned') return '○'
+const example = `/* YINI Config Example */
 
-    return '' // Empty.
-}
+^ App
+name     = "My App"
+isDebug  = false
+logPath  = "./logs/my-app.log"
+features = ["search", "dark-mode"]
+
+welcomeMessage = """Here is a multiline string.
+This keeps formatting as-is."""
+
+// Sub-section of App
+^^ Network
+host   = "localhost"
+limits = { rpm: 1200, burst: 60 } // An inline object
+
+// List of objects
+servers = [
+    { name: "web", port: 8080 },
+    { name: "api", port: 8081 }
+]`
+
+const exampleJson = String.raw`{
+  "App": {
+    "name": "My App",
+    "isDebug": false,
+    "logPath": "./logs/my-app.log",
+    "features": [
+      "search",
+      "dark-mode"
+    ],
+    "welcomeMessage": "Here is a multiline string.\nThis keeps formatting as-is.",
+    "Network": {
+      "host": "localhost",
+      "limits": {
+        "rpm": 1200,
+        "burst": 60
+      },
+      "servers": [
+        {
+          "name": "web",
+          "port": 8080
+        },
+        {
+          "name": "api",
+          "port": 8081
+        }
+      ]
+    }
+  }
+}`
 ---
 
 <BaseLayout
@@ -107,61 +121,32 @@ const statusIcon = (status: EcosystemStatus) => {
 >
     <Fragment slot="before-full-bleed">
         <section
-            class="mx-auto max-w-5xl px-4 py-2 text-center lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8"
+            aria-labelledby="home-title"
+            class="relative grid gap-x-8 lg:grid-cols-[minmax(0,1fr)_auto]"
         >
-            <div class="prose-h1:mb-5">
-                <!-- <h1 class="text-3xl font-semibold tracking-tight md:text-5xl">
-                {CONFIG.text.headline}
-            </h1> -->
-                {/* HERO: Headline */}
-                <RandomHeadlineH1
-                    headlines={CONFIG.text.headline}
-                    client:load
-                />
-
-                <!-- {getDayOfMonth() % 5 === 0 && <GitHubSocialProof />} -->
-                <div
-                    class="mb-3 text-sm font-medium tracking-[0.06em] text-slate-500"
+            <div>
+                <h1
+                    id="home-title"
+                    class="mb-4 max-w-[24ch] pt-2 pr-16 text-3xl font-semibold tracking-tight sm:pr-24 sm:text-4xl lg:pr-0 xl:text-5xl"
                 >
-                    {CONFIG.text.heroCredibilityLine}
-                </div>
-
-                <p class="my-0 text-base md:text-lg">
-                    {/* HERO: Elevator pitch */}
-                    {CONFIG.text.elevatorPitch}
+                    YINI is a human-friendly configuration format
+                </h1>
+                <p class="my-0 max-w-prose text-lg">
+                    Nestable INI with JSON-style lists and objects, plus
+                    comments, unquoted keys, multiline strings, and optional
+                    indentation.
                 </p>
 
                 <div
-                    class="mt-5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 md:text-base dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 py-1"
                 >
-                    {/* Positioning line */}
-                    <span class="ml-1"
-                        >Looks like INI, handles structure like JSON — without
-                        YAML's indentation pitfalls.</span
-                    >
-                </div>
-
-                <div
-                    class="mt-5 flex flex-wrap items-center justify-center gap-3 pb-4"
-                >
-                    <a
-                        href={CONFIG.siteLinks.hero.getStarted.url}
-                        class="btn btn-primary"
-                    >
+                    <a href={hero.playground.url} class="btn btn-primary">
+                        Try YINI Online
+                    </a>
+                    <a href={hero.getStarted.url} class="btn btn-secondary">
                         Get Started
                     </a>
-                    <a
-                        href={CONFIG.siteLinks.hero.playground.url}
-                        class="btn btn-secondary"
-                    >
-                        Playground
-                    </a>
-                    <a
-                        href={CONFIG.urls.external.gitHub.yiniSpec}
-                        class="btn btn-tertiary inline-flex items-center gap-1.5 whitespace-nowrap"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                    <span class="flex flex-nowrap gap-x-1">
                         <img
                             src="/gfx/icons/mark-github-24.svg"
                             alt=""
@@ -169,905 +154,675 @@ const statusIcon = (status: EcosystemStatus) => {
                             height="16"
                             class="not-prose shrink-0 opacity-70 dark:invert"
                         />
-                        <span>GitHub ↗</span>
-                    </a>
+                        <span>GitHub ↗</span></span
+                    >
                 </div>
             </div>
 
             <img
                 src="/gfx/yini-yola-sitting.svg"
-                alt="YINI mascot"
+                alt="Yola, the YINI mascot"
                 width="1254"
                 height="1254"
-                class="mx-auto mt-4 mb-0 h-auto w-36 lg:m-0 lg:w-48 lg:-translate-x-5 lg:-translate-y-3 xl:w-60"
+                class="absolute top-0 right-0 my-0 h-auto w-16 sm:w-20 lg:static lg:w-36 xl:w-48"
             />
         </section>
 
-        <section class="">
-            <h3>Example of YINI code:</h3>
-            <p>
-                <a href="./samples/config.yini.png"
-                    ><img
-                        class="mt-0 mb-1 rounded-lg border-2 border-black/90"
-                        src="./samples/config.yini.png"
-                        alt="File config.yini"
-                    /></a
-                >
-                Source file: <a href="./samples/config.yini" target="_blank"
-                    >config.yini</a
-                >
-            </p>
-        </section>
-
-        <section class="pb-4">
-            <h2>This website uses YINI</h2>
-            <p>
-                This website's shared text, navigation links, and site
-                information come from <a
-                    href={`${CONFIG.urls.external.gitHub.yiniHomepage}/blob/main/site-config.yini`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><code>site-config.yini</code>&nbsp;↗</a
-                >. Before Astro builds the site, the YINI CLI converts that file
-                to JSON.
-            </p>
-            <p>
-                <a href="/use-yini/ci-with-yini-cli#how-this-website-uses-yini"
-                    >See how the build works</a
-                >.
-            </p>
-        </section>
-
-        <!-- <section class="pb-6">
-        {/* The "big idea" */}
-        <h2>🧠 The big idea</h2>
-        <p>
-            YINI is configuration that looks familiar — but stays clean even as
-            it grows.
-        </p>
-        <ul class="mt-2">
-            <li class="leading-relaxed">Simple at first.</li>
-            <li class="leading-relaxed">Structured when needed.</li>
-            <li class="leading-relaxed">Easy to maintain.</li>
-            <li class="leading-relaxed">Readable all the way.</li>
-        </ul>
-    </section> -->
-
-        <section class="why-yini pt-4 pb-4">
-            <h2 class="mt-1">Why YINI?</h2>
-
-            <p>
-                <a
-                    href="https://en.wikipedia.org/wiki/INI_file"
-                    target="_blank"
-                    rel="noopener noreferrer">INI</a
-                >, <a
-                    href="https://www.json.org"
-                    target="_blank"
-                    rel="noopener noreferrer">JSON</a
-                >, <a
-                    href="https://www.w3.org/TR/xml/"
-                    target="_blank"
-                    rel="noopener noreferrer">XML</a
-                >, YAML, and TOML all solve configuration in different ways.
-                YINI focuses on a practical middle ground: readable files,
-                explicit structure, useful data types, and predictable parsing.
-            </p>
-
-            <ul>
-                <li class="leading-relaxed">
-                    <strong>No indentation traps.</strong>
-                    Structure is defined by section markers, not whitespace.
-                </li>
-                <li class="leading-relaxed">
-                    <strong>Readable as files grow.</strong>
-                    Nested sections help <a
-                        href={CONFIG.siteLinks.navMenu.learnYini.examples.large
-                            .url}>larger configurations</a
-                    > stay easy to scan.
-                </li>
-                <li class="leading-relaxed">
-                    <strong>Human-friendly editing.</strong>
-                    Comments, simple key-value pairs, and familiar syntax keep files
-                    approachable.
-                </li>
-                <li class="leading-relaxed">
-                    <strong>Predictable behavior.</strong>
-                    Clear rules and a formal grammar help tools parse YINI consistently.
-                </li>
-            </ul>
-
-            <p class="mt-2">
-                More info: <a
-                    href={CONFIG.siteLinks.navMenu.start.whatIsYINIAndWhy.url}
-                    class="underline">What is YINI and Why?</a
-                >
-            </p>
-        </section>
-
-        {/* Tooling + Practical usage section */}
-        <section class="pb-6">
-            <h2>How YINI is used in practice</h2>
-
-            <p class="mt-1">
-                Use YINI wherever you need structured configuration — without
-                the usual complexity.
-            </p>
-
-            <ul class="mt-2">
-                <li class="leading-relaxed">
-                    🛠 Validate and convert YINI files from the command line with
-                    the <a href="/tools/yini-cli">YINI CLI tool</a>.
-                    <div class="text-sm">
-                        It can export parsed data as JSON, YAML, XML, or
-                        JavaScript.
-                    </div>
-                </li>
-
-                <li class="leading-relaxed">
-                    📦 Load YINI directly in TypeScript/JavaScript applications
-                    with the <a href="/tools/yini-parser-ts"
-                        >YINI Parser for TypeScript</a
-                    >.
-                </li>
-                <li class="leading-relaxed">
-                    🐍 Load YINI directly in Python scripts, tools, and
-                    applications with the <a href="/tools/yini-parser-python"
-                        >YINI Parser for Python</a
-                    >.
-                </li>
-                <li class="leading-relaxed">
-                    🔧 Load YINI directly in Go applications and tools with the <a
-                        href="/tools/yini-parser-go">YINI Parser for Go</a
-                    > (Beta).
-                </li>
-
-                <li class="leading-relaxed">
-                    🧩 Use YINI for configuration files, data files, tooling,
-                    and <a href="/use-yini/ci-with-yini-cli">CI workflows</a>.
-                </li>
-            </ul>
-        </section>
-
-        <!-- Quick Start -->
-        <!--
-    <div class="yini-quick-start full-bleed px-8">
-        <section class="mx-auto max-w-3xl pt-1 pb-6">
-            <h2>⚡ TL;DR — Quick Start</h2>
-            <h3 class="pl-4">Try YINI in three simple steps:</h3>
-            <p class="pl-4 text-sm text-slate-500">
-                This quick start uses the Node.js-based YINI CLI.
-            </p>
-
-            <ul class="space-y-6">
-                <li>
-                    <h3>1) Create a file</h3>
-                    Save these two lines as <code>config.yini</code>: <i
-                        >(No build step or project setup required.)</i
-                    >
-                    <pre><code class="language-yini">{`^ App
-name = "Hello"`}</code></pre>
-                    <p>
-                        <span role="img" aria-label="warning">💡</span>
-                        Make sure you save the file with the <code>.yini</code> extension
-                        (not <code>.txt</code>).
-                    </p>
-                </li>
-
-                <li>
-                    <h3>2) Run this in your terminal</h3>
-                    <p>
-                        From your terminal (with Node.js installed), in the same
-                        folder where you saved the file, run this:
-                    </p>
-                    <pre><code class="language-bash">npx yini-cli parse config.yini</code></pre>
-                    <p>JSON is the default output format.</p>
-                </li>
-
-                <li>
-                    <h3>3) See the result</h3>
-                    <p>You should now see the following (JSON):</p>
-                    <pre><code class="language-json">{`{
-    "App": {
-        "name": "Hello"
-    }
-}
-`}</code></pre>
-                </li>
-                <p class="text-sm text-slate-500">
-                    Nice — you just parsed your first YINI file.
-                </p>
-
-                <li>
-                    <h3>Bonus: JavaScript output</h3>
-                    <pre><code class="language-bash">npx yini-cli parse config.yini --js</code></pre>
-                    <p>
-                        Use <code>--js</code> to output a JavaScript-style object
-                        instead:
-                    </p>
-                    <pre><code class="language-js">{`{
-    App: {
-        name: "Hello"
-    }
-}
-`}</code></pre>
-                </li>
-            </ul>
-        </section>
-    </div>
--->
-
-        <section class="mx-auto max-w-5xl px-4 py-2 text-center">
-            <div
-                class="mt-6 flex flex-wrap items-center justify-center gap-3 pt-6 pb-4"
+        <nav
+            aria-label="YINI quick links"
+            class="my-7 border-y border-slate-200 py-3 dark:border-slate-700"
+        >
+            <ul
+                class="not-prose m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-sm font-medium"
             >
-                <a
-                    class="btn btn-primary"
-                    href={CONFIG.siteLinks.hero.playground.url}
-                >
-                    Try Playground
-                </a>
-
-                <a
-                    href={CONFIG.siteLinks.navMenu.learnYini.quickTutorial.url}
-                    class="inline-block underline"
-                >
-                    Quick tutorial
-                </a>
-            </div>
-        </section>
-
-        <section class="mt-20 pb-4">
-            <h2>🌐 The YINI Ecosystem</h2>
-
-            <p class="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                A high-level overview of the main YINI specification, tooling,
-                implementation, and adoption pieces.
-            </p>
-
-            <CollapsibleSection summary="View detailed project status">
-                <div class="overflow-x-auto">
-                    <table class="w-full border-collapse text-sm">
-                        <thead>
-                            <tr
-                                class="border-b border-slate-300 dark:border-slate-700"
-                            >
-                                <th class="py-3 text-left font-semibold"
-                                    >🧠 Core</th
-                                >
-                                <th class="py-3 text-left font-semibold"
-                                    >🛠 Implementation</th
-                                >
-                                <th class="py-3 text-left font-semibold"
-                                    >🌍 Adoption</th
-                                >
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            {
-                                rows.map((row) => (
-                                    <tr class="border-b border-slate-200 transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900">
-                                        <td class="py-3 pr-4">
-                                            <div class="flex items-center gap-2">
-                                                <span class="text-green-600">
-                                                    {statusIcon(
-                                                        row.core.status,
-                                                    )}
-                                                </span>
-                                                {row.core.label}
-                                            </div>
-                                        </td>
-
-                                        <td class="py-3 pr-4">
-                                            <div class="flex items-center gap-2">
-                                                <span
-                                                    class={
-                                                        row.impl.status ===
-                                                        'done'
-                                                            ? 'text-green-600'
-                                                            : row.impl
-                                                                    .status ===
-                                                                'inprogress'
-                                                              ? 'text-yellow-500'
-                                                              : 'text-slate-400'
-                                                    }>
-                                                    {statusIcon(
-                                                        row.impl.status,
-                                                    )}
-                                                </span>
-                                                {row.impl.href ? (
-                                                    <a
-                                                        href={row.impl.href}
-                                                        target={
-                                                            row.impl.href.startsWith(
-                                                                'http',
-                                                            )
-                                                                ? '_blank'
-                                                                : undefined
-                                                        }
-                                                        rel={
-                                                            row.impl.href.startsWith(
-                                                                'http',
-                                                            )
-                                                                ? 'noopener noreferrer'
-                                                                : undefined
-                                                        }>
-                                                        {row.impl.label}
-                                                        {row.impl.href.startsWith(
-                                                            'http',
-                                                        ) && (
-                                                            <span>&nbsp;↗</span>
-                                                        )}
-                                                    </a>
-                                                ) : (
-                                                    row.impl.label
-                                                )}
-                                            </div>
-                                        </td>
-
-                                        <td class="py-3">
-                                            <div class="flex items-center gap-2">
-                                                <span
-                                                    class={
-                                                        row.adopt.status ===
-                                                        'done'
-                                                            ? 'text-green-600'
-                                                            : row.adopt
-                                                                    .status ===
-                                                                'inprogress'
-                                                              ? 'text-yellow-500'
-                                                              : 'text-slate-400'
-                                                    }>
-                                                    {statusIcon(
-                                                        row.adopt.status,
-                                                    )}
-                                                </span>
-                                                {row.adopt.label}
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))
-                            }
-                        </tbody>
-                    </table>
-                </div>
-
-                <div
-                    class="mt-4 text-center text-xs text-slate-500 dark:text-slate-400"
-                >
-                    ✔ Complete &nbsp; ◐ In progress &nbsp; ○ Planned
-                </div>
-                <div
-                    class="mt-4 text-center text-xs text-slate-500 dark:text-slate-400"
-                >
-                    RC &nbsp;=&nbsp; Release Candidate
-                </div>
-            </CollapsibleSection>
-        </section>
-
-        <section class="mt-12 pb-4">
-            <h2>Who is YINI for?</h2>
-            <p>YINI configuration files are a good fit for:</p>
-            <ul>
-                <li>
-                    Local or internal settings/config files where you want a
-                    clear, predictable file that people can understand and
-                    hand-edit safely.
-                </li>
-                <li>
-                    Developers who want readable, structured configuration
-                    without relying on indentation-sensitive syntax.
-                </li>
-                <li>
-                    Teams that want comments, useful data types, and nested
-                    sections without JSON workarounds or flat INI-style
-                    sections.
-                </li>
-                <li>
-                    Projects that benefit from predictable parsing in tools, CI,
-                    and application configuration.
-                </li>
+                {
+                    shortcuts.map(({ label, href }) => (
+                        <li>
+                            <a href={href}>{label}</a>
+                        </li>
+                    ))
+                }
             </ul>
-            <p>
-                The YINI specification is a release candidate. You can try YINI
-                with the official parsers and CLI. The test suite helps verify
-                parser compatibility.
-            </p>
-        </section>
+        </nav>
 
-        <section class="pb-6">
-            <h2>📝 Example</h2>
-            <h3>YINI code:</h3>
-            <p>
-                <a href="./samples/settings.yini.png"
-                    ><img
-                        class="mt-0 mb-1 rounded-lg border-2 border-black/90"
-                        src="./samples/settings.yini.png"
-                        alt="File settings.yini"
-                    /></a
-                >
-                Source file: <a href="./samples/settings.yini" target="_blank"
-                    >settings.yini</a
-                >
-            </p>
-
-            <CollapsibleSection summary="Show parsed JSON">
-                <pre><code class="language-json">{String.raw`{
-    "Settings": {
-        "serviceId": "NebulaService",
-        "release": "3.2.1",
-        "debugMode": false,
-        "tagline": "\"Nebula\" is a cloud of gas and dust in outer space.",
-        "Network": {
-            "bindAddress": "127.0.0.1",
-            "bindPort": 8080,
-            "allowedOrigins": [
-                "https://myapp.com",
-                "http://localhost:3000"
-            ]
-        },
-        "Capabilities": {
-            "enableSearch": true,
-            "experimental": [
-                "new-ui",
-                "streaming-api"
-            ],
-            "pools": {
-                "min_units": 2,
-                "max_units": 5,
-                "size_mb": 128,
-                "timeout_sec": 90
-            }
-        },
-        "DB Config": {
-            "host": "db.internal",
-            "ssl": true,
-            "Security": {
-                "username": "service_user",
-                "password": "****"
-            }
-        }
-    }
-}`}</code></pre>
-            </CollapsibleSection>
-
-            <p class="mt-2 text-sm">
-                New to YINI? Read a short <a
-                    href={CONFIG.siteLinks.navMenu.learnYini.learnYiniFormat
-                        .url}
-                    class="underline">learn the YINI format</a
-                >.
-            </p>
+        <section aria-labelledby="home-example" class="mb-8">
+            <h2 id="home-example">What does YINI look like?</h2>
+            <div
+                class="grid gap-x-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
+            >
+                <div class="min-w-0">
+                    <YINIExample code={example} />
+                    <CollapsibleSection summary="Show JSON output">
+                        <pre
+                            class="m-0"><code class="language-json">{exampleJson}</code></pre>
+                    </CollapsibleSection>
+                </div>
+                <div>
+                    <p class="mt-0">
+                        <code>^ App</code> starts the app section. <code
+                            >^^ Network</code
+                        > sits inside it because it has two carets. Indentation makes
+                        the file easier to read, and the carets show how the sections
+                        fit together.
+                    </p>
+                    <p>
+                        <code>features</code> is a list of feature names, <code
+                            >limits</code
+                        >
+                        groups two settings, and <code>servers</code> lists two servers,
+                        each with its own name and port. The triple quotes let the
+                        welcome message span two lines.
+                    </p>
+                    <p>
+                        Try changing a server's port or adding a feature in the
+                        Playground and see what changes in the output.
+                    </p>
+                    <p class="mb-0">
+                        <a href={hero.examples.url}
+                            >Explore more YINI examples</a
+                        >
+                    </p>
+                </div>
+            </div>
         </section>
     </Fragment>
 
     <Fragment slot="full-bleed">
-        <section class="mx-auto max-w-3xl pt-1 pb-6">
-            <h2>🧩 Key Features</h2>
-            <ol>
-                <li>
-                    <strong>Clear section markers</strong>
-                    <p class="mt-2 leading-normal">
-                        Sections start with <code>^</code> by default:
-                    </p>
-                    <pre><code>^ App
-title = "MyApp"</code></pre>
-                    <p>
-                        Nested sections use repeated <code>^</code> markers to indicate
-                        section levels — similar to Markdown's heading levels:
-                        <code>^ App</code>, <code>^^ Server</code>, <code
-                            >^^^ Logging</code
-                        >. This creates a clear section hierarchy without
-                        relying on indentation.
-                    </p>
-                    <p>
-                        YINI also supports alternative section markers such as <code
-                            >&lt;</code
-                        >.
-                    </p>
-                </li>
-                <li>
-                    <strong>Predictable and well-defined</strong>
-                    <p class="mt-2">
-                        Defined by a formal, versioned specification and grammar
-                        (<code>ANTLR4</code>) to ensure consistent behavior
-                        across tools.
-                    </p>
-                </li>
-                <li>
-                    <strong>Simple key–value pairs</strong>
-                    <p class="mt-2 leading-normal">
-                        Inside a section, configuration is written as:
-                    </p>
-                    <pre><code>title = "MyApp"</code></pre>
-                    <p>
-                        This keeps files readable and familiar, inspired by
-                        classic INI.
-                    </p>
-                </li>
-                <li>
-                    <strong>Structured like JSON, readable like INI</strong>
-                    <p class="mt-2 leading-normal">
-                        Useful data types (similar to JSON):
-                    </p>
-                    <ul>
-                        <li>Nested sections</li>
-                        <li>Lists (arrays)</li>
-                        <li>Maps / Objects (JS like objects)</li>
-                        <li>Strings and numbers</li>
-                        <li>Booleans and nulls</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>Comments where you expect them</strong>
-                    <p class="mt-2 leading-normal">
-                        Supports both line comments (<code>#</code>, <code
-                            >//</code
-                        >, <code>;</code> and block/multi-line comments <code
-                            >/* ... */</code
-                        >), making it easy to document configuration directly in
-                        the file.
-                    </p>
-                </li>
-                <li>
-                    <strong>Reduced syntax noise</strong>
-                    <p class="mt-2 leading-normal">
-                        Keeps files readable by avoiding excessive brackets,
-                        quotes, and long dotted key paths such as <code
-                            >server.database.advanced.param</code
-                        >.
-                    </p>
-                </li>
-                <li>
-                    <strong>Free and open source</strong>
-                    <p class="mt-2">
-                        YINI is open-source software, free to use, inspect, and
-                        build upon.
-                    </p>
-                </li>
-            </ol>
-
+        <section aria-labelledby="home-benefits" class="py-7">
+            <h2 id="home-benefits" class="mt-0">Why does YINI exist?</h2>
             <p>
-                💡 For syntax & quick reference: See <a
-                    href={CONFIG.siteLinks.navMenu.refs.cheatSheet.url}
-                    class="inline-block underline"
+                Many configuration/data-interchange formats are useful, but each
+                comes with trade-offs when files are written and maintained by
+                humans:
+            </p>
+            <ul>
+                <li class="leading-relaxed">
+                    <strong>INI</strong> is simple, but often too flat.
+                    <blockquote
+                        style="margin-top: .5rem; margin-bottom: .25rem"
+                    >
+                        <strong
+                            >YINI keeps <code>key = value</code>, but adds
+                            nested sections.</strong
+                        >
+                    </blockquote>
+                </li>
+                <li class="leading-relaxed">
+                    <strong>JSON</strong> is explicit, but punctuation-heavy to edit
+                    by hand.
+                    <blockquote
+                        style="margin-top: .5rem; margin-bottom: .25rem"
+                    >
+                        YINI keeps structured values with less required
+                        punctuation.
+                    </blockquote>
+                </li>
+                <li class="leading-relaxed">
+                    <strong>YAML</strong> is flexible, but indentation can affect
+                    meaning.
+                    <blockquote
+                        style="margin-top: .5rem; margin-bottom: .25rem"
+                    >
+                        YINI uses section markers instead of whitespace to
+                        define structure.
+                    </blockquote>
+                </li>
+                <li class="leading-relaxed">
+                    <strong>XML</strong> is structured, but verbose for configuration.
+                    <blockquote
+                        style="margin-top: .5rem; margin-bottom: .25rem"
+                    >
+                        YINI supports hierarchy without opening and closing
+                        tags.
+                    </blockquote>
+                </li>
+                <li class="leading-relaxed">
+                    <strong>TOML</strong> is configuration-oriented, but deeply nested
+                    tables can become harder to scan.
+                    <blockquote
+                        style="margin-top: .5rem; margin-bottom: .25rem"
+                    >
+                        YINI makes nesting visible through repeated section
+                        markers.
+                    </blockquote>
+                </li>
+            </ul>
+            <p>
+                <b>YINI</b> fixes these problems with a simple, human-friendly syntax
+                that is easy to read and write. <b>YINI</b> is still structured and
+                predictable for programs to parse.
+            </p>
+            <p class="mb-0 flex flex-wrap gap-x-5 gap-y-2">
+                <a href={navMenu.start.whatIsYINIAndWhy.url}
+                    >Read more: Why YINI exists</a
                 >
-                    YINI Cheat Sheet
-                </a>
+                <a href="/comparisons/">Compare configuration formats</a>
             </p>
         </section>
     </Fragment>
 
-    <Fragment slot="after-full-bleed">
-        <section class="my-6 pt-4">
-            <h2 class="mt-5">⚖️ How YINI compares to other config formats</h2>
-            <p class="mb-2 text-sm">
-                This is a high-level comparison focused on configuration-file
-                use cases.
-            </p>
-            <p class="mb-2 text-sm text-slate-500">
-                YINI supports both <a
-                    href="/refs/yini-faq#q--what-are-lenient-and-strict-modes-in-yini"
-                    >lenient and strict</a
-                > parsing modes, depending on how much enforcement you need. Lenient
-                mode is the default.
-            </p>
-            <CollapsibleSection summary="Compare configuration formats">
-                <div class="overflow-x-auto">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Feature</th>
-                                <th>YINI (lenient)</th>
-                                <th>YINI (strict)</th>
-                                <th>INI</th>
-                                <th>JSON</th>
-                                <th>YAML</th>
-                                <th>TOML</th>
-                            </tr>
-                        </thead>
+    <Fragment slot="after-full-bleed" id="home-adopt">
+        <section aria-labelledby="editor-support" class="mb-8">
+            <h2 id="editor-support">Editor Support</h2>
 
-                        <tbody>
-                            <tr>
-                                <td>Human readability by default</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>➖</td>
-                                <td>✅</td>
-                                <td>➖</td>
-                            </tr>
-                            <tr>
-                                <td>Readability at scale</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>❌</td>
-                                <td>❌</td>
-                                <td>➖</td>
-                                <td>➖</td>
-                            </tr>
-                            <tr>
-                                <td>Predictable parsing</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>❌</td>
-                                <td>✅</td>
-                                <td>➖</td>
-                                <td>✅</td>
-                            </tr>
-                            <tr>
-                                <td>Formal specification / grammar</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>❌</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                            </tr>
-                            <tr>
-                                <td>Nested sections / structured data</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>➖</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                            </tr>
-                            <tr>
-                                <td
-                                    >Nested structure without dotted keys or
-                                    indentation rules (*)</td
-                                >
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>➖</td>
-                                <td>✅</td>
-                                <td>❌</td>
-                                <td>➖</td>
-                            </tr>
-                            <tr>
-                                <td>Comments</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>❌</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                            </tr>
-                            <tr>
-                                <td>Syntax overhead</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>❌</td>
-                                <td>➖</td>
-                                <td>➖</td>
-                            </tr>
-
-                            <tr>
-                                <td>Configuration-oriented design</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>➖</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                            </tr>
-                            <tr>
-                                <td>Diagnostic clarity</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>➖</td>
-                                <td>✅</td>
-                                <td>❌</td>
-                                <td>✅</td>
-                            </tr>
-                            <tr>
-                                <td
-                                    >Tolerance for incomplete or hand-edited
-                                    input</td
-                                >
-                                <td>✅</td>
-                                <td>❌</td>
-                                <td>➖</td>
-                                <td>❌</td>
-                                <td>➖</td>
-                                <td>❌</td>
-                            </tr>
-                            <tr>
-                                <td>Strength of structural validation</td>
-                                <td>➖</td>
-                                <td>✅</td>
-                                <td>❌</td>
-                                <td>✅</td>
-                                <td>➖</td>
-                                <td>✅</td>
-                            </tr>
-                            <tr>
-                                <td>Suitability for larger configurations</td>
-                                <td>✅</td>
-                                <td>✅</td>
-                                <td>❌</td>
-                                <td>➖</td>
-                                <td>➖</td>
-                                <td>➖</td>
-                            </tr>
-                            <tr>
-                                <td>Industry familiarity</td>
-                                <td>Low</td>
-                                <td>Low</td>
-                                <td>Very strong</td>
-                                <td>Very strong</td>
-                                <td>Very strong</td>
-                                <td>Moderate</td>
-                            </tr>
-                            <tr>
-                                <td>Native tooling availability</td>
-                                <td>Limited / growing</td>
-                                <td>Limited / growing</td>
-                                <td>Moderate</td>
-                                <td>Very strong</td>
-                                <td>Very strong</td>
-                                <td>Strong</td>
-                            </tr>
-                            <tr>
-                                <td>Ecosystem maturity</td>
-                                <td>Limited / growing</td>
-                                <td>Limited / growing</td>
-                                <td>Mature but fragmented</td>
-                                <td>Very strong</td>
-                                <td>Very strong</td>
-                                <td>Strong</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <p class="mt-2 text-sm text-slate-500">
-                        <strong>Lenient</strong> = flexibility & convenience ·
-                        <strong>Strict</strong> = safety & predictability
-                    </p>
-                    <p class="mt-2 text-sm text-slate-500">
-                        ✅ Strong support · ➖ Partial / debated · ❌ Poor or
-                        not supported
-                    </p>
-                    <p class="mt-1 text-sm text-slate-500">
-                        *) YINI keeps hierarchy visible through nested sections
-                        while remaining indentation-insensitive and predictable.
-                    </p>
-                </div>
-            </CollapsibleSection>
+            Get syntax highlighting for YINI in your favorite editor.
+            <ul>
+                <li class="leading-relaxed">
+                    <strong>VS Code</strong><br />
+                    <a href={useIt.vsMarketplaceYiniSyntax}
+                        >vscode-extension-yini&nbsp;↗</a
+                    > - Or read the <a
+                        href="/blog/yini-syntax-highlighting-in-vs-code/"
+                        >VS Code setup guide</a
+                    > (blog) -
+                    <a
+                        href={`${gitHub.yiniSyntax}/blob/main/syntaxes/yini.tmLanguage.json`}
+                        >source&nbsp;↗</a
+                    >
+                </li>
+                <li class="leading-relaxed">
+                    <strong>Notepad++</strong><br />
+                    <a
+                        href={`${gitHub.yiniSyntax}/raw/refs/heads/main/notepadplusplus/YINI_byYINI-lang.xml`}
+                        >YINI_byYINI-lang.xml&nbsp;↗</a
+                    > - Or read the <a
+                        href="/blog/yini-syntax-highlighting-in-notepad-plusplus/"
+                        >Notepad++ setup guide</a
+                    > (blog) -
+                    <a
+                        href={`${gitHub.yiniSyntax}/blob/main/notepadplusplus/YINI_byYINI-lang.xml`}
+                        >source&nbsp;↗</a
+                    >
+                </li>
+            </ul>
         </section>
 
         <hr />
 
-        <section class="mt-3 text-base md:text-base">
-            <h2>About</h2>
+        <section aria-labelledby="yini-tools">
+            <h2>Tools</h2>
+
+            <h3>Validate or convert files with the CLI</h3>
             <p>
-                The format is defined by a formal, versioned specification and
-                maintained as an open-source project under the YINI-lang
-                organization on GitHub.
+                Use the <a href={tools.yiniCli.url}>YINI CLI</a> to check and inspect
+                files from the command line. If your application already reads JSON,
+                you can convert YINI to JSON during your build. You can also <a
+                    href="/use-yini/ci-with-yini-cli"
+                    >validate YINI files in CI</a
+                >.
             </p>
+
+            <aside
+                class="rounded-lg border border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-700 dark:bg-slate-900"
+            >
+                <h3 class="mt-0">This website uses YINI</h3>
+                <p class="my-2">
+                    This site keeps shared text, navigation links, and site
+                    information in
+                    <a
+                        href={`${gitHub.yiniHomepage}/blob/main/site-config.yini`}
+                        ><code>site-config.yini</code>&nbsp;↗</a
+                    >. The YINI CLI converts it to JSON before Astro builds the
+                    site.
+                </p>
+                <ol
+                    aria-label="How the site builds"
+                    class="not-prose my-3 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0 text-sm"
+                >
+                    <li><code>site-config.yini</code></li>
+                    <li><span aria-hidden="true">→ </span>YINI CLI</li>
+                    <li>
+                        <span aria-hidden="true">→ </span><code
+                            >site-config.json</code
+                        >
+                    </li>
+                    <li><span aria-hidden="true">→ </span>Astro build</li>
+                </ol>
+                <a href="/use-yini/ci-with-yini-cli#how-this-website-uses-yini"
+                    >See how the build works</a
+                >
+            </aside>
+
+            <hr />
+
+            <h2>Implementations: Load YINI config in your application</h2>
+            <p>
+                Try YINI with one file your team edits by hand, such as settings
+                for an app, a script, or a build tool.
+            </p>
+            <p>
+                For creating new implementations, follow the <a
+                    href="/specification">specification</a
+                >.
+            </p>
+
+            <ul>
+                <li class="leading-relaxed">
+                    <strong>JavaScript / TypeScript</strong><br />
+                    <a
+                        href={CONFIG.urls.external.useIt.npmYiniParser}
+                        target="_blank"
+                        rel="noopener noreferrer">npm: yini-parser ↗</a
+                    >
+                    <span
+                        title="Target YINI spec version"
+                        class="inline-block rounded-full bg-sky-700 px-2.5 py-0.5 text-xs/5 font-medium text-white dark:bg-cyan-900 dark:text-cyan-100"
+                        >YINI spec-v1.0.0.rc.7</span
+                    >
+                    - (<a href={tools.parserTS.url}>page</a>)
+                </li>
+                <li class="leading-relaxed">
+                    <strong>Python</strong><br />
+                    <a
+                        href={useIt.pypiYiniParser}
+                        target="_blank"
+                        rel="noopener noreferrer">PyPI: yini-parser ↗</a
+                    >
+                    {
+                        pythonParserSpec && (
+                            <span
+                                title="Target YINI spec version"
+                                class={specChipClass}>
+                                YINI spec {pythonParserSpec}
+                            </span>
+                        )
+                    }
+                    - (<a href={tools.parserPython.url}>page</a>)
+                </li>
+                <li class="leading-relaxed">
+                    <strong>Go</strong><br />
+                    <a
+                        href={useIt.goPackagesYiniParser}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Go Packages: yini-parser-go ↗</a
+                    >
+                    {
+                        goParserSpec && (
+                            <span
+                                title="Target YINI spec version"
+                                class={specChipClass}>
+                                YINI spec {goParserSpec}
+                            </span>
+                        )
+                    }
+                    - (<a href={tools.parserGo.url}>page</a>)
+                </li>
+                <li class="leading-relaxed">
+                    <strong>TypeScript / JavaScript</strong><br />
+                    <a
+                        href={CONFIG.urls.external.useIt.npmYiniParser}
+                        target="_blank"
+                        rel="noopener noreferrer">npm: yini-parser ↗</a
+                    >
+                    <span
+                        title="Target YINI spec version"
+                        class="inline-block rounded-full bg-sky-700 px-2.5 py-0.5 text-xs/5 font-medium text-white dark:bg-cyan-900 dark:text-cyan-100"
+                        >YINI spec-v1.0.0.rc.7</span
+                    >
+                    - (<a href={tools.parserTS.url}>page</a>)
+                </li>
+                <li class="leading-relaxed">
+                    <strong>Rust</strong><br />
+                    <a
+                        href="https://crates.io/crates/yini-rs"
+                        target="_blank"
+                        rel="noopener noreferrer">crates.io: yini-rs ↗</a
+                    >
+                    <span
+                        title="Target YINI spec version"
+                        class="inline-block rounded-full bg-sky-700 px-2.5 py-0.5 text-xs/5 font-medium text-white dark:bg-cyan-900 dark:text-cyan-100"
+                        >YINI spec-pre-1.0.0</span
+                    >
+                </li>
+                <li class="leading-relaxed">
+                    <strong>Grammar</strong><br />
+                    <a
+                        href="https://github.com/YINI-lang/YINI-spec/tree/production/Grammar-ANTLR4"
+                        target="_blank"
+                        rel="noopener noreferrer">YINI-ANTLR4 ↗</a
+                    >
+                    <span
+                        title="Target YINI spec version"
+                        class="inline-block rounded-full bg-sky-700 px-2.5 py-0.5 text-xs/5 font-medium text-white dark:bg-cyan-900 dark:text-cyan-100"
+                        >YINI spec-v1.0.0.rc.7</span
+                    >
+                </li>
+            </ul>
         </section>
 
-        <section>
-            <h2>Contribute & Get Involved</h2>
-            <p class="mt-3">
-                YINI is open-source and actively maintained. You can get
-                involved by trying it, reporting issues, contributing code, or
-                starring the project on GitHub.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-3">
-                <a
-                    href={CONFIG.siteLinks.navMenu.useYini.getYINITools.url}
-                    class="inline-flex items-center rounded-lg border px-4 py-2"
-                >
-                    ⬇️ Get YINI Tools
-                </a>
-                <a
-                    href={CONFIG.urls.external.gitHub.yiniOrg}
-                    target="_blank"
-                    rel="noreferrer"
-                    class="inline-flex items-center rounded-lg border px-4 py-2"
-                    >GitHub Org ↗</a
-                >
+        <hr />
+
+        <section aria-labelledby="home-resources">
+            <h2 id="home-resources">What would you like to do?</h2>
+            <div class="grid gap-3 sm:grid-cols-3">
+                {
+                    resourceGroups.map(({ title, links }) => (
+                        <div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
+                            <h3 class="m-0 text-base">{title}</h3>
+                            <ul class="not-prose mt-2 mb-0 list-none space-y-1.5 p-0 text-sm">
+                                {links.map(({ label, href }) => (
+                                    <li>
+                                        <a href={href}>{label}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))
+                }
             </div>
         </section>
 
         <hr />
 
         <section>
-            <h2>🔭 Next steps</h2>
-            <ul>
+            <h2>YINI core syntax rules</h2>
+            <dl
+                class="my-0 grid gap-x-8 gap-y-4 sm:grid-cols-2 [&_dd]:my-0 [&_dd]:pl-0 [&_dt]:mt-0"
+            >
+                <div>
+                    <dt>1. Sections</dt>
+                    <dd>
+                        Start a section with <code>^ App</code>. Use
+                        <code>^^ Network</code> for a section inside it, and add another
+                        <code>^</code> for each deeper level. Indentation is optional.
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>2. Settings</dt>
+                    <dd>
+                        Write settings as <code>key = value</code>. If a key has
+                        spaces, put it in backticks, like
+                        <code>`Rate Limits`</code>.
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>3. Strings</dt>
+                    <dd>
+                        Use single or double quotes for text. Backslashes are
+                        kept as written, so a path like
+                        <code>"C:\Users\Robin"</code> is easy to enter. Use
+                        <code>e</code> or <code>E</code> to read escape sequences,
+                        as in <code>e"Line 1\nLine 2"</code>. Use triple double
+                        quotes (<code>"""</code>) when the text itself spans
+                        several lines.
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>4. Booleans and numbers</dt>
+                    <dd>
+                        Use <code>true</code> or <code>false</code>,
+                        <code>on</code> or <code>off</code>, or <code>yes</code>
+                        or <code>no</code>. Capitalization doesn't matter.
+                        Numbers can be whole numbers, decimals, or written in
+                        forms like <code>1e4</code>, <code>0x336699</code> (hex),
+                        and <code>0b1101</code> (binary). Underscores make large numbers
+                        easier to read, as in <code>1_000_000</code>.
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>5. Lists and objects</dt>
+                    <dd>
+                        Use square brackets for a list, like
+                        <code>[1, 2, 3]</code>, and braces for an inline object,
+                        like <code>&#123; a: 1, b: 2 &#125;</code>.
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>6. Comments and disabled lines</dt>
+                    <dd>
+                        Use <code>//</code> or <code>#</code> on their own line or
+                        after a setting. Use <code>;</code> for a full-line comment
+                        or <code>/* ... */</code> for a comment that spans several
+                        lines. Put <code>--</code> at the start of a setting to temporarily
+                        skip it, as in
+                        <code>--debug = true</code>.
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>7. Lenient and strict mode</dt>
+                    <dd>
+                        Lenient mode is the default. Strict mode requires one
+                        top-level section and an <code>/END</code> marker, which helps
+                        catch incomplete files. The opening
+                        <code>@yini</code> marker is optional in both modes.
+                    </dd>
+                </div>
+            </dl>
+
+            <hr />
+
+            <h2>Rationale</h2>
+
+            <h3>The rationale for the above core syntax rules are these</h3>
+
+            <p>
+                YINI's core syntax follows two ideas: <strong
+                    >"clarity over cleverness"</strong
+                >
+                and <strong>"predictability over magic"</strong>. The YINI
+                Format Rationale explains the problems behind these choices,
+                including YAML's indentation rules, JSON's punctuation, and
+                TOML's repeated dotted headers.
+            </p>
+
+            <ul
+                role="list"
+                class="list-none pl-0 [&_summary]:cursor-pointer [&_summary]:font-semibold"
+            >
                 <li>
-                    {
-                        /*
-                    STEP:    Get Started
-                    PURPOSE: Immediate action
-                    EFFECT:  Momentum
-                    */
-                    }
-                    <a href={CONFIG.siteLinks.hero.getStarted.url}
-                        >Get Started</a
-                    ><br />
-                    <p class="mt-2">
-                        Learn how to install and parse your first config in
-                        minutes.
-                    </p>
+                    <details>
+                        <summary>
+                            1. Sections: Repeated carets (<code>^</code>) for
+                            section nesting
+                        </summary>
+                        <p>
+                            <strong>Indentation is for readability.</strong> Copying
+                            or reformatting a section can change its indentation.
+                            In YINI, its carets still show where it belongs.
+                        </p>
+                        <p>
+                            <strong>Nesting depth is easy to see.</strong> Repeated
+                            carets (<code>^</code>, <code>^^</code>, <code
+                                >^^^</code
+                            >) work much like Markdown headings and save you
+                            from repeating a long parent path such as
+                            <code>[server.production.database.pool]</code>.
+                        </p>
+                        <p>
+                            <strong>The caret is visually distinct.</strong> It's
+                            a standard ASCII character that's easy to spot when repeated.
+                            YINI also supports <code>§</code>,
+                            <code>&gt;</code>, and <code>&lt;</code> as alternative
+                            section markers.
+                        </p>
+                    </details>
                 </li>
-                <!--li>
-            <a href="/playground">Try it Online</a><br />
-            <p class="mt-2">Try it in the Playground.</p>
-        </li-->
+
                 <li>
-                    {
-                        /*
-                    STEP:    Quick Tutorial
-                    PURPOSE: Rapid understanding
-                    EFFECT:  Confidence
-                    */
-                    }
-                    <a href={CONFIG.siteLinks.hero.tutorial.url}
-                        >Quick Tutorial</a
-                    ><br />
-                    <p class="mt-2">
-                        5-minute guided walkthrough of the YINI format and
-                        validation basics.
-                    </p>
+                    <details>
+                        <summary>2. Settings (<code>key = value</code>)</summary
+                        >
+                        <p>
+                            <strong
+                                >Settings follow the familiar INI form.</strong
+                            >
+                            Value syntax, such as quotes around strings, tells the
+                            parser which type to read.
+                        </p>
+                        <p>
+                            <strong>Duplicate keys are reported.</strong> Within the
+                            same container, strict mode rejects duplicates. Lenient
+                            mode keeps the first value and warns about later duplicates,
+                            preventing silent overrides.
+                        </p>
+                    </details>
                 </li>
+
                 <li>
-                    {
-                        /*
-                    STEP:    Code Examples
-                    PURPOSE: Visual reinforcement
-                    EFFECT:  Trust
-                    */
-                    }
-                    <a href={CONFIG.siteLinks.hero.examples.url}
-                        >Code Examples</a
-                    ><br />
-                    <p class="mt-2">
-                        Real-world YINI examples showing common configuration
-                        patterns.
-                    </p>
+                    <details>
+                        <summary>3. Strings: Raw strings by default</summary>
+                        <p>
+                            <strong>Backslashes stay as written.</strong> You can
+                            write paths like <code>"C:\Logs\app.log"</code> and regular
+                            expressions without doubling their backslashes.
+                        </p>
+                        <p>
+                            <strong>Escape sequences are explicit.</strong> Add
+                            <code>e</code> or <code>E</code> when you want escapes.
+                            For example, <code>e"Line 1\nLine 2"</code> puts the text
+                            on two lines.
+                        </p>
+                    </details>
                 </li>
+
                 <li>
-                    <a href={CONFIG.siteLinks.hero.playground.url}>Playground</a
-                    ><br />
-                    <p class="mt-2">
-                        Try YINI in your browser: Edit a .yini config file and
-                        see the parsed output.
-                    </p>
+                    <details>
+                        <summary
+                            >4. Flexible booleans and numeric separators</summary
+                        >
+                        <p>
+                            <strong>Use words that fit the setting.</strong>
+                            <code>on</code> and <code>off</code>, <code
+                                >yes</code
+                            > and
+                            <code>no</code>, and <code>true</code> and
+                            <code>false</code> all work.
+                        </p>
+                        <p>
+                            <strong>Large numbers are easier to scan.</strong>
+                            Underscores group digits, so timeouts, byte sizes, and
+                            rate limits like <code>1_000_000</code> are easier to
+                            read.
+                        </p>
+                    </details>
                 </li>
+
                 <li>
-                    {
-                        /*
-                    STEP:    FAQ
-                    PURPOSE: Reduce friction
-                    EFFECT:  Reassurance
-                    */
-                    }
-                    <a href={CONFIG.siteLinks.hero.faq.url}>FAQ</a><br />
-                    <p class="mt-2">
-                        Common questions about using YINI in real projects.
-                    </p>
+                    <details>
+                        <summary>5. Lists and objects</summary>
+                        <p>
+                            <strong>Lists (<code>["a", "b"]</code>).</strong> Square
+                            brackets give lists explicit boundaries even when they
+                            wrap across lines, using the same delimiters as JSON arrays.
+                        </p>
+                        <p>
+                            <strong>
+                                Objects (<code>&#123; key: "value" &#125;</code
+                                >).
+                            </strong>
+                            Inline objects can group related fields on one line without
+                            a separate section header. The canonical
+                            <code>:</code> separator distinguishes object properties
+                            from ordinary <code>=</code> assignments.
+                        </p>
+                    </details>
                 </li>
+
                 <li>
-                    {
-                        /*
-                    STEP:    Specification
-                    PURPOSE: Technical validation
-                    EFFECT:  Commitment
-                    */
-                    }
-                    <a href={CONFIG.siteLinks.hero.spec.url}>Specification</a
-                    ><br />
-                    <p class="mt-2">
-                        Official YINI format rules with full technical details
-                        of the YINI format.
-                    </p>
+                    <details>
+                        <summary
+                            >6. Familiar comments and disabled lines</summary
+                        >
+                        <p>
+                            <strong>Use a comment style you recognize.</strong>
+                            YINI supports <code>//</code> and <code>#</code> for line
+                            comments, <code>;</code> for full-line comments, and
+                            <code>/* ... */</code> for block comments.
+                        </p>
+                        <p>
+                            <strong>Temporarily skip a setting.</strong> Put
+                            <code>--</code> at the start of the line, as in
+                            <code>--debug = true</code>, to keep the setting in
+                            the file while the parser ignores it.
+                        </p>
+                    </details>
+                </li>
+
+                <li>
+                    <details>
+                        <summary>7. Lenient and strict parsing modes</summary>
+                        <p>
+                            <strong>Lenient mode is the default.</strong> It's convenient
+                            for quick edits, and you can leave out the
+                            <code>/END</code> marker.
+                        </p>
+                        <p>
+                            <strong>Strict mode adds checks.</strong> It requires
+                            one top-level section and an <code>/END</code> marker,
+                            which helps catch files cut off before that marker. The
+                            opening
+                            <code>@yini</code> marker is optional in both modes.
+                        </p>
+                    </details>
                 </li>
             </ul>
+            <p>
+                <a href={refs.rationale.url}>Read the full YINI rationale</a>.
+            </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="build-a-yini-parser">
+            <h2 id="build-a-yini-parser" class="scroll-mt-24">
+                Build a YINI parser
+            </h2>
+            <p>
+                To add YINI support to another language or tool, start with the
+                rules that every parser should follow.
+            </p>
+            <ol>
+                <li>
+                    <a href={refs.spec.url}>Read the specification.</a> It defines
+                    the required behavior, including the rules for strict and lenient
+                    parsing.
+                </li>
+                <li>
+                    <a href={`${refs.spec.url}#165-formal-grammar`}
+                        >Explore the ANTLR grammar.</a
+                    >
+                    Use it as a reference for syntax and follow the specification
+                    for validation rules such as duplicate names and section nesting.
+                </li>
+                <li>
+                    <a href={tools.yiniTestSuite.url}
+                        >Run the YINI Test Suite.</a
+                    >
+                    Check that your parser accepts valid input, rejects invalid input,
+                    and returns the expected data.
+                </li>
+            </ol>
+            <p class="flex flex-wrap gap-x-5 gap-y-2">
+                <a href={useYini.yiniParsers.url}>See existing YINI parsers</a>
+                <a href={gitHub.yiniOrg}>Explore the YINI repositories ↗</a>
+            </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="home-status">
+            <h2 id="home-status">Project status and contributing</h2>
+            <p>
+                YINI is open source. The specification is a release candidate.
+                If you're evaluating it for a project, check the status of the
+                parser you plan to use and test it with your own configuration.
+            </p>
+            <p class="flex flex-wrap gap-x-5 gap-y-2">
+                <a href={`${metaInfo.about.url}#project-status`}
+                    >Check project status</a
+                >
+                <a href={refs.faq.url}>Read the FAQ</a>
+                <a href={`${metaInfo.about.url}#contribute`}
+                    >Report an issue or contribute</a
+                >
+            </p>
         </section>
 
         <hr />
@@ -1077,11 +832,5 @@ title = "MyApp"</code></pre>
             initialPosts={latest}
             client:load
         />
-
-        <!-- <section>
-        <hr />
-        <h3>Project status</h3>
-        <DivStatusBadges />
-    </section> -->
     </Fragment>
 </BaseLayout>

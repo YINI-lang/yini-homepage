@@ -1,0 +1,25 @@
+---
+title: YINI and Other Configuration Formats
+description: See the same setting in YINI, INI, JSON, YAML, TOML, and XML, and compare how you group settings and leave notes.
+---
+
+import ConfigFormatComparison from '../../components/ConfigFormatComparison.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+
+<BaseLayout headTitle={frontmatter.title} headDescription={frontmatter.description}>
+
+# YINI and other configuration formats
+
+Every example sets the app's server port to `8080`. Look at how each format names groups and shows which settings go inside them.
+
+[Jump to the quick comparison](#at-a-glance)
+
+<ConfigFormatComparison showExamples />
+
+## Learn more
+
+- [See examples with more settings](/start/what-is-yini-and-why#comparison-examples)
+- [Read why YINI uses section markers and other design choices](/refs/rationale#relationship-to-other-formats)
+- [Learn how YINI's lenient and strict modes work](/refs/yini-faq#q--what-are-lenient-and-strict-modes-in-yini)
+
+</BaseLayout>

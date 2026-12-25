@@ -1,0 +1,197 @@
+---
+import BlogPostHighlights from '../components/blog/BlogPostHighlights'
+import { RandomHeadlineH1 } from '../components/RandomHeadline'
+import CONFIG from '../config/conf'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { getBlogHighlights } from '../lib/blog-highlights'
+
+const { latest } = await getBlogHighlights()
+const { hero, navMenu } = CONFIG.siteLinks
+---
+
+<BaseLayout
+    headTitle={CONFIG.text.mainPage.headTitle}
+    headDescription={CONFIG.text.mainPage.headDescription}
+    fullBleedClass="yini-features"
+>
+    <Fragment slot="before-full-bleed">
+        <section
+            class="mx-auto max-w-5xl px-4 py-2 text-center lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8"
+        >
+            <div class="prose-h1:mb-5">
+                <RandomHeadlineH1
+                    headlines={CONFIG.text.headline}
+                    client:load
+                />
+
+                <div
+                    class="mb-3 text-sm font-medium tracking-[0.06em] text-slate-500"
+                >
+                    {CONFIG.text.heroCredibilityLine}
+                </div>
+
+                <p class="my-0 text-base md:text-lg">
+                    {CONFIG.text.tagLine}
+                </p>
+
+                <div
+                    class="mt-5 flex flex-wrap items-center justify-center gap-3 pb-4"
+                >
+                    <a href={hero.getStarted.url} class="btn btn-primary">
+                        Get Started
+                    </a>
+                    <a href={hero.playground.url} class="btn btn-secondary">
+                        Playground
+                    </a>
+                    <a
+                        href={CONFIG.urls.external.gitHub.yiniSpec}
+                        class="btn btn-tertiary inline-flex items-center gap-1.5 whitespace-nowrap"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <img
+                            src="/gfx/icons/mark-github-24.svg"
+                            alt=""
+                            width="16"
+                            height="16"
+                            class="not-prose shrink-0 opacity-70 dark:invert"
+                        />
+                        <span>GitHub ↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <img
+                src="/gfx/yini-yola-sitting.svg"
+                alt="YINI mascot"
+                width="1254"
+                height="1254"
+                class="mx-auto mt-4 mb-0 h-auto w-36 lg:m-0 lg:w-48 lg:-translate-x-5 lg:-translate-y-3 xl:w-60"
+            />
+        </section>
+
+        <section>
+            <h2>Example of YINI</h2>
+            <a href="/samples/config.yini.png">
+                <img
+                    class="mt-0 mb-1 rounded-lg border-2 border-black/90"
+                    src="/samples/config.yini.png"
+                    alt="A YINI configuration with nested sections, comments, lists, and an inline object"
+                    width="762"
+                    height="583"
+                />
+            </a>
+            <p>
+                <a href="/samples/config.yini">View the source file</a> ·
+                <a href={`${navMenu.start.whatIsYINIAndWhy.url}#real-example`}
+                    >See a complete example with JSON output</a
+                >
+            </p>
+        </section>
+
+        <section>
+            <h2>Why YINI?</h2>
+            <p>
+                YINI builds on INI-style key-value pairs with explicit section
+                nesting, comments, structured values, and defined parsing rules.
+            </p>
+            <p>
+                <a href={navMenu.start.whatIsYINIAndWhy.url}
+                    >What is YINI and why does it exist?</a
+                > · <a href="/comparisons/">Compare configuration formats</a>
+            </p>
+
+            <h3>Who is YINI for?</h3>
+            <p>
+                YINI is designed for files people edit by hand, such as
+                application settings and configuration for internal tools.
+            </p>
+        </section>
+    </Fragment>
+
+    <Fragment slot="full-bleed">
+        <section class="mx-auto max-w-3xl pt-1 pb-6">
+            <h2>Key features</h2>
+            <ul>
+                <li>Repeated section markers set nesting depth.</li>
+                <li>
+                    Values include strings, numbers, booleans, null, lists, and
+                    inline objects.
+                </li>
+                <li>
+                    Line and block comments let you document settings in the
+                    file.
+                </li>
+            </ul>
+            <p>
+                <a href={navMenu.learnYini.learnYiniFormat.url}
+                    >Learn the YINI format</a
+                > · <a href={navMenu.refs.cheatSheet.url}>YINI Cheat Sheet</a>
+            </p>
+        </section>
+    </Fragment>
+
+    <Fragment slot="after-full-bleed">
+        <section>
+            <h2>Use YINI in your projects</h2>
+            <p>
+                Validate and convert configuration files with the <a
+                    href={navMenu.tools.yiniCli.url}>YINI CLI</a
+                >, or load them in your application with a parser for <a
+                    href={navMenu.tools.parserTS.url}>TypeScript / JavaScript</a
+                >, <a href={navMenu.tools.parserPython.url}>Python</a>, or <a
+                    href={navMenu.tools.parserGo.url}>Go (Beta)</a
+                >.
+            </p>
+            <p>
+                <a href={navMenu.useYini.getYINITools.url}>Get YINI Tools</a> ·
+                <a href="/use-yini/ci-with-yini-cli">Use YINI in CI</a>
+            </p>
+
+            <h3>This website uses YINI</h3>
+            <p>
+                Shared text, navigation, and site information come from <a
+                    href={`${CONFIG.urls.external.gitHub.yiniHomepage}/blob/main/site-config.yini`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><code>site-config.yini</code>&nbsp;↗</a
+                >. The YINI CLI converts it to JSON before Astro builds the
+                site.
+                <a href="/use-yini/ci-with-yini-cli#how-this-website-uses-yini"
+                    >See how the build works</a
+                >.
+            </p>
+        </section>
+
+        <section>
+            <h2>Project status</h2>
+            <p>
+                YINI is an open-source project and its specification is a
+                release candidate.
+                <a href={`${navMenu.metaInfo.about.url}#project-status`}
+                    >See project status and how to contribute</a
+                > or visit the <a href={CONFIG.urls.external.gitHub.yiniOrg}
+                    >YINI GitHub organization ↗</a
+                >.
+            </p>
+        </section>
+
+        <section>
+            <h2>Next steps</h2>
+            <p>
+                <a href={hero.tutorial.url}>Quick Tutorial</a> ·
+                <a href={hero.examples.url}>Code Examples</a> ·
+                <a href={hero.faq.url}>FAQ</a> ·
+                <a href={hero.spec.url}>Specification</a>
+            </p>
+        </section>
+
+        <hr />
+
+        <BlogPostHighlights
+            variant="latest"
+            initialPosts={latest}
+            client:load
+        />
+    </Fragment>
+</BaseLayout>
