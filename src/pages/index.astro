@@ -349,17 +349,31 @@ const exampleJson = String.raw`{
                         Use the <a href={tools.yiniCli.url}
                             ><strong>YINI CLI</strong></a
                         > to check and inspect files from the command line. If your
-                        application already reads JSON, you can convert YINI to
-                        JSON during your build. You can also <a
+                        application already reads JSON, you can convert YINI to JSON
+                        during your build. You can also <a
                             href="/use-yini/ci-with-yini-cli"
                             ><strong>validate YINI files in CI</strong></a
                         >.
                     </p>
                 </li>
+                <li>
+                    <h3>Test parser conformance</h3>
+                    <p>
+                        Use the <a href={tools.yiniTestSuite.url}
+                            >YINI Test Suite</a
+                        > to check parser implementations against a shared set of
+                        conformance tests covering both strict and lenient parsing
+                        modes.
+                    </p>
+                    <p>
+                        <a href={tools.yiniTestSuite.url}>Documentation</a> ·
+                        <a href={gitHub.yiniTestSuite}>GitHub&nbsp;↗</a>
+                    </p>
+                </li>
             </ul>
 
             <aside
-                class="rounded-lg border border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-700 dark:bg-slate-900"
+                class="mt-10 rounded-lg border border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-700 dark:bg-slate-900"
             >
                 <h3 class="mt-0">This website uses YINI</h3>
                 <p class="my-2">
