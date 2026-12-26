@@ -620,8 +620,6 @@ const exampleJson = String.raw`{
 
             <h2>Rationale</h2>
 
-            <h3>The rationale for the above core syntax rules are these</h3>
-
             <p>
                 YINI's core syntax rules are designed around a central
                 philosophy of <strong>"clarity over cleverness"</strong>
@@ -648,8 +646,8 @@ const exampleJson = String.raw`{
                             <strong>Why not whitespace (like YAML)?</strong>
                             Significant indentation can break silently when files
                             are copy-pasted, auto-formatted, or edited across different
-                            text editors. Making indentation purely visual eliminates
-                            whitespace-related bugs.
+                            text editors. Making indentation purely visual means changing
+                            indentation leaves the section hierarchy intact.
                         </p>
 
                         <p>
@@ -705,15 +703,24 @@ const exampleJson = String.raw`{
                     <details>
                         <summary>3. Strings: Raw strings by default</summary>
                         <p>
-                            <strong>Backslashes stay as written.</strong> You can
-                            write paths like <code>"C:\Logs\app.log"</code> and regular
-                            expressions without doubling their backslashes.
+                            <strong>Eliminating backslash fatigue.</strong>
+                            Configuration files frequently store file paths (like
+                            Windows
+                            <code>C:\Logs\app.log</code>) and regular
+                            expressions. Requiring double backslashes (<code
+                                >\\</code
+                            >) everywhere causes clutter and frequent syntax
+                            errors.
                         </p>
+
                         <p>
-                            <strong>Escape sequences are explicit.</strong> Add
-                            <code>e</code> or <code>E</code> when you want escapes.
-                            For example, <code>e"Line 1\nLine 2"</code> puts the text
-                            on two lines.
+                            <strong>Explicit opt-in escapes.</strong>
+                            Standard quotes (<code>"..."</code> and <code
+                                >'...'</code
+                            >) are treated as literal text. Use <code>e</code> or
+                            <code>E</code> before a quoted string to enable escape
+                            sequences, ensuring strings behave predictably without
+                            hidden character transformations.
                         </p>
                     </details>
                 </li>
@@ -724,12 +731,15 @@ const exampleJson = String.raw`{
                             >4. Flexible booleans and numeric separators</summary
                         >
                         <p>
-                            <strong>Use words that fit the setting.</strong>
-                            <code>on</code> and <code>off</code>, <code
+                            <strong>Matching human intent.</strong>
+                            Different domains favor different conventions—sysadmins
+                            often write
+                            <code>on</code>/<code>off</code>, users prefer <code
                                 >yes</code
-                            > and
-                            <code>no</code>, and <code>true</code> and
-                            <code>false</code> all work.
+                            >/<code>no</code>, and programmers use <code
+                                >true</code
+                            >/<code>false</code>. Supporting all three reduces
+                            friction when humans hand-edit files.
                         </p>
                         <p>
                             <strong>Large numbers are easier to scan.</strong>
@@ -768,15 +778,22 @@ const exampleJson = String.raw`{
                         >
                         <p>
                             <strong>Use a comment style you recognize.</strong>
-                            YINI supports <code>//</code> and <code>#</code> for line
-                            comments, <code>;</code> for full-line comments, and
-                            <code>/* ... */</code> for block comments.
+                            Developers come from different ecosystems (C/JS, Python/Shell,
+                            INI), so supporting <code>//</code>, <code>#</code>, <code
+                                >;</code
+                            >, and
+                            <code>/* ... */</code> ensures comments work naturally
+                            without forcing users to memorize a single style.
                         </p>
                         <p>
-                            <strong>Temporarily skip a setting.</strong> Put
-                            <code>--</code> at the start of the line, as in
-                            <code>--debug = true</code>, to keep the setting in
-                            the file while the parser ignores it.
+                            <strong>Temporarily skip a setting.</strong>
+                            Prefix a line with <code>--</code>, as in
+                            <code>--debug = true</code>, to disable the setting
+                            while keeping it in the file. The dedicated marker
+                            distinguishes intentionally disabled settings from
+                            ordinary comments, which provide notes and
+                            explanations for the people who use and maintain the
+                            configuration.
                         </p>
                     </details>
                 </li>
@@ -785,16 +802,26 @@ const exampleJson = String.raw`{
                     <details>
                         <summary>7. Lenient and strict parsing modes</summary>
                         <p>
-                            <strong>Lenient mode is the default.</strong> It's convenient
-                            for quick edits, and you can leave out the
-                            <code>/END</code> marker.
+                            <strong>Balancing convenience and safety.</strong>
+                            Lenient mode is the default. It's convenient for quick
+                            edits, and you can leave out the
+                            <code>/END</code> marker. During local development or
+                            quick edits, requiring boilerplate headers is annoying—so
+                            <strong>lenient mode</strong> works out of the box.
                         </p>
                         <p>
-                            <strong>Strict mode adds checks.</strong> It requires
+                            <strong>Strict mode adds checks.</strong>
+                            It prevents silent truncation in production. It requires
                             one top-level section and an <code>/END</code> marker,
                             which helps catch files cut off before that marker. The
-                            opening
-                            <code>@yini</code> marker is optional in both modes.
+                            opening <code>@yini</code> marker is optional in both
+                            modes. In CI/CD pipelines or production deployments, a
+                            partially written or truncated config file can cause dangerous
+                            misconfigurations.
+                            <strong>Strict mode</strong> enforces an explicit <code
+                                >/END</code
+                            > marker at the bottom to guarantee the parser received
+                            the entire file intact.
                         </p>
                     </details>
                 </li>
