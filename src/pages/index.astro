@@ -342,15 +342,21 @@ const exampleJson = String.raw`{
         <section aria-labelledby="yini-tools">
             <h2>Tools</h2>
 
-            <h3>Validate or convert files with the CLI</h3>
-            <p>
-                Use the <a href={tools.yiniCli.url}>YINI CLI</a> to check and inspect
-                files from the command line. If your application already reads JSON,
-                you can convert YINI to JSON during your build. You can also <a
-                    href="/use-yini/ci-with-yini-cli"
-                    >validate YINI files in CI</a
-                >.
-            </p>
+            <ul>
+                <li>
+                    <h3>Validate or convert files with the CLI</h3>
+                    <p>
+                        Use the <a href={tools.yiniCli.url}
+                            ><strong>YINI CLI</strong></a
+                        > to check and inspect files from the command line. If your
+                        application already reads JSON, you can convert YINI to
+                        JSON during your build. You can also <a
+                            href="/use-yini/ci-with-yini-cli"
+                            ><strong>validate YINI files in CI</strong></a
+                        >.
+                    </p>
+                </li>
+            </ul>
 
             <aside
                 class="rounded-lg border border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-700 dark:bg-slate-900"
@@ -603,13 +609,15 @@ const exampleJson = String.raw`{
             <h3>The rationale for the above core syntax rules are these</h3>
 
             <p>
-                YINI's core syntax follows two ideas: <strong
-                    >"clarity over cleverness"</strong
-                >
+                YINI's core syntax rules are designed around a central
+                philosophy of <strong>"clarity over cleverness"</strong>
                 and <strong>"predictability over magic"</strong>. The YINI
                 Format Rationale explains the problems behind these choices,
-                including YAML's indentation rules, JSON's punctuation, and
-                TOML's repeated dotted headers.
+                <strong
+                    >to fix specific pain points in existing configuration
+                    languages</strong
+                >—such as YAML's fragile whitespace rules, JSON's heavy
+                punctuation, and TOML's repetitive dotted headers.
             </p>
 
             <ul
@@ -623,24 +631,38 @@ const exampleJson = String.raw`{
                             section nesting
                         </summary>
                         <p>
-                            <strong>Indentation is for readability.</strong> Copying
-                            or reformatting a section can change its indentation.
-                            In YINI, its carets still show where it belongs.
+                            <strong>Why not whitespace (like YAML)?</strong>
+                            Significant indentation can break silently when files
+                            are copy-pasted, auto-formatted, or edited across different
+                            text editors. Making indentation purely visual eliminates
+                            whitespace-related bugs.
                         </p>
+
                         <p>
-                            <strong>Nesting depth is easy to see.</strong> Repeated
-                            carets (<code>^</code>, <code>^^</code>, <code
-                                >^^^</code
-                            >) work much like Markdown headings and save you
-                            from repeating a long parent path such as
-                            <code>[server.production.database.pool]</code>.
+                            <strong>Why not dotted headers (like TOML)?</strong>
+                            In deeply nested TOML files (e.g., <code
+                                >[server.production.database.pool]</code
+                            >), repeating long parent paths becomes noisy and
+                            tedious to scan. Repeating a single character (<code
+                                >^</code
+                            >, <code>^^</code>, <code>^^^</code>) makes nesting
+                            depth immediately visible at a glance—similar to
+                            Markdown headings (<code>#</code>, <code>##</code>, <code
+                                >###</code
+                            >).
                         </p>
+
                         <p>
-                            <strong>The caret is visually distinct.</strong> It's
-                            a standard ASCII character that's easy to spot when repeated.
-                            YINI also supports <code>§</code>,
-                            <code>&gt;</code>, and <code>&lt;</code> as alternative
-                            section markers.
+                            <strong
+                                >Why the caret (<code>^</code>) specifically?</strong
+                            >
+                            The caret is a standard ASCII character that is visually
+                            distinct and easy to repeat. (YINI also allows <code
+                                >§</code
+                            >, <code>&gt;</code>, or
+                            <code>&lt;</code> as alternatives for edge cases, though
+                            <code>^</code>
+                            is recommended for maximum ASCII portability.)
                         </p>
                     </details>
                 </li>
