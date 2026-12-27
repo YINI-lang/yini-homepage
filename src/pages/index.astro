@@ -18,6 +18,7 @@ const getTargetYiniSpec = (packageUrl: string) =>
 
 const pythonParserSpec = getTargetYiniSpec(useIt.pypiYiniParser)
 const goParserSpec = getTargetYiniSpec(useIt.goPackagesYiniParser)
+const phpParserSpec = getTargetYiniSpec(useIt.packagistYiniParserPhp)
 const specChipClass =
     'inline-block rounded-full bg-sky-700 px-2.5 py-0.5 text-xs/5 font-medium text-white dark:bg-cyan-900 dark:text-cyan-100'
 
@@ -481,6 +482,23 @@ const exampleJson = String.raw`{
                         >YINI spec-v1.0.0.rc.7</span
                     >
                     - (<a href={tools.parserTS.url}>page</a>)
+                </li>
+                <li class="leading-relaxed">
+                    <strong>PHP</strong><br />
+                    <a
+                        href={useIt.packagistYiniParserPhp}
+                        >yini-parser-php&nbsp;↗</a
+                    >
+                    {
+                        phpParserSpec && (
+                            <span
+                                title="Target YINI spec version"
+                                class={specChipClass}>
+                                YINI spec {phpParserSpec}
+                            </span>
+                        )
+                    }
+                    - (<a href={tools.parserPhp.url}>page</a>)
                 </li>
                 <li class="leading-relaxed">
                     <strong>Rust</strong><br />

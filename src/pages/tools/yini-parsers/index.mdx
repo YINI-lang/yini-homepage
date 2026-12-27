@@ -44,9 +44,10 @@ The YINI project currently provides official parser implementations for:
 - [TypeScript / JavaScript / Node.js](/tools/yini-parser-ts)
 - [Python](/tools/yini-parser-python)
 - [Go](/tools/yini-parser-go)
+- [PHP](/tools/yini-parser-php)
 - [Other YINI tools](/use-yini/get-yini-tools)
 
-The TypeScript parser is the primary implementation. The Python parser is a release candidate, and the Go parser is in beta (`v1.0.0-beta.1`).
+The TypeScript parser is the primary implementation. The Python parser is a release candidate, the Go parser is in beta (`v1.0.0-beta.1`), and the PHP parser has an initial release (`v0.1.0`).
 
 ---
 
@@ -182,6 +183,22 @@ func main() {
 ```
 
 `result.Document.Values()` provides ordinary Go values after a successful parse. For more details, see the page [YINI Parser for Go](/tools/yini-parser-go/).
+
+---
+
+## PHP parser (initial release)
+
+Use the PHP parser in applications running 64-bit PHP 8.3 or newer with `mbstring`. Version `v0.1.0` targets YINI 1.0.0 RC 7.
+
+```php
+require __DIR__ . '/vendor/autoload.php';
+
+$parser = new Yini\Parser();
+$result = $parser->load('config.yini');
+echo $result->data->App->name;
+```
+
+See [YINI Parser for PHP](/tools/yini-parser-php) for installation and usage.
 
 ---
 

@@ -80,7 +80,7 @@ const sections = [
                 title: 'Parsers',
                 path: '/tools/yini-parsers/',
                 description:
-                    'Overview of TypeScript, Python, and Go parsers for loading YINI into application data. Use when choosing a language implementation.',
+                    'Overview of TypeScript, Python, Go, and PHP parsers for loading YINI into application data. Use when choosing a language implementation.',
             },
             {
                 title: 'Parser test suite',

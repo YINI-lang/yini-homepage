@@ -10,6 +10,7 @@ This file tracks meaningful public-facing changes, such as major content updates
 
 ## 2026 Dec
 
+- **Added:** Documentation for the PHP parser v0.1.0, with links from the homepage and parser listings.
 - **Improved:** The Playground explains what to try when JavaScript is unavailable or the browser lacks required features. Examples still load when browser storage is blocked.
 - **Changed:** Umami skips visits from detected bots, which can still browse the site normally.
 

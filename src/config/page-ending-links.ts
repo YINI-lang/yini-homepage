@@ -47,6 +47,7 @@ const routes = {
     parserTS: toolLinks.parserTS.url,
     parserPython: toolLinks.parserPython.url,
     parserGo: toolLinks.parserGo.url,
+    parserPhp: toolLinks.parserPhp.url,
     yiniTestSuite: toolLinks.yiniTestSuite.url,
     cheatSheet: refLinks.cheatSheet.url,
     faq: refLinks.faq.url,
@@ -350,6 +351,18 @@ export const pageEndingLinks: PageEndingLinkMap = {
         },
     ],
     [pathKey(routes.parserGo)]: [
+        {
+            label: 'YINI CLI',
+            href: routes.yiniCli,
+            description: 'Validate and convert YINI files from the terminal.',
+        },
+        {
+            label: 'YINI Parsers',
+            href: routes.yiniParsers,
+            description: 'Compare the official parser options.',
+        },
+    ],
+    [pathKey(routes.parserPhp)]: [
         {
             label: 'YINI CLI',
             href: routes.yiniCli,

@@ -53,7 +53,7 @@
         'YINI — A human-friendly, text-based configuration format that stays clear and predictable.'
     ]
 
-    heroCredibilityLine = 'Open source · Formal specification · TypeScript, Python & Go parsers · CLI'
+    heroCredibilityLine = 'Open source · Formal specification · TypeScript, Python, Go & PHP parsers · CLI'
     tagLine = 'Human-readable configuration files with clear structure and predictable parsing.'
     --elevatorPitch = "YINI is a human-friendly, INI-inspired text-based configuration format for software projects: readable like INI, structured like JSON, without YAML's surprises. It offers clear nesting, comments, and predictable parsing, so your configuration stays easy to read and reason about as it grows. Suitable for configuration files, application settings, and general data storage."
     elevatorPitch = "YINI is a clear, human-friendly, text-based configuration format — less verbose than JSON and XML, simpler than YAML, more expressive than INI, and less repetitive than TOML."
@@ -211,6 +211,10 @@
                 url = '/tools/yini-parser-go'
                 title = 'YINI Parser for Go'
 
+            ^^^^ parserPhp
+                url = '/tools/yini-parser-php'
+                title = 'YINI Parser for PHP'
+
         ^^^ metaInfo
 
             ^^^^ about
@@ -254,6 +258,7 @@
             npmYiniParser = 'https://www.npmjs.com/package/yini-parser'
             pypiYiniParser = 'https://pypi.org/project/yini-parser/'
             goPackagesYiniParser = 'https://pkg.go.dev/github.com/YINI-lang/yini-parser-go'
+            packagistYiniParserPhp = 'https://packagist.org/packages/yini-lang/yini-parser-php'
             pypiYiniTestSuite = 'https://pypi.org/project/yini-test-suite/'
             vsMarketplaceYiniSyntax = 'https://marketplace.visualstudio.com/items?itemName=yini-lang.yini-syntax-highlighting'
 
@@ -265,6 +270,7 @@
             yiniParserTs = 'https://github.com/YINI-lang/yini-parser-typescript'
             yiniParserPython = 'https://github.com/YINI-lang/yini-parser-python'
             yiniParserGo = 'https://github.com/YINI-lang/yini-parser-go'
+            yiniParserPhp = 'https://github.com/YINI-lang/yini-parser-php'
             yiniDemoApps = 'https://github.com/YINI-lang/yini-demo-apps'
             yiniTestSuite = 'https://github.com/YINI-lang/yini-test-suite'
             yiniSyntax = 'https://github.com/YINI-lang/yini-syntax-highlighting'

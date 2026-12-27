@@ -136,6 +136,29 @@ export const toolCards: ToolCard[] = [
         ],
     },
     {
+        name: 'PHP parser',
+        audience: 'PHP apps',
+        targetYiniSpec: '1.0.0 RC 7',
+        status: 'Initial release',
+        description:
+            'Parse YINI configuration files in PHP applications. Version 0.1.0 requires 64-bit PHP 8.3 or newer and mbstring.',
+        command: 'composer require yini-lang/yini-parser-php',
+        noCommandMessage: null,
+        links: [
+            { label: 'Parser docs', href: '/tools/yini-parser-php' },
+            {
+                label: 'Packagist',
+                href: CONFIG.urls.external.useIt.packagistYiniParserPhp,
+                external: true,
+            },
+            {
+                label: 'GitHub',
+                href: CONFIG.urls.external.gitHub.yiniParserPhp,
+                external: true,
+            },
+        ],
+    },
+    {
         name: 'YINI Test Suite',
         audience: 'Parser authors',
         targetYiniSpec: '1.0.0 RC 7',

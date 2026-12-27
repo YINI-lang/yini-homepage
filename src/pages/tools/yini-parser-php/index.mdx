@@ -1,0 +1,51 @@
+---
+title: 'YINI Parser for PHP'
+description: 'Parse YINI configuration files in PHP with the official YINI parser.'
+---
+
+import PageEndingLinks from '../../../components/PageEndingLinks.astro'
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+
+<BaseLayout headTitle={frontmatter.title} headDescription={frontmatter.description}>
+
+# Official PHP YINI Parser
+
+The initial release, `v0.1.0`, targets YINI 1.0.0 RC 7. It requires 64-bit PHP 8.3 or newer and the `mbstring` extension.
+
+## Install
+
+Install the package from [Packagist &#8599;](https://packagist.org/packages/yini-lang/yini-parser-php) in your PHP project:
+
+```bash
+composer require yini-lang/yini-parser-php
+```
+
+## Quick example
+
+Given a `config.yini` file:
+
+```yini
+^ App
+name = "Demo App"
+/END
+```
+
+Load it with the parser:
+
+```php
+<?php
+
+require __DIR__ . '/vendor/autoload.php';
+
+$parser = new Yini\Parser();
+$result = $parser->load(__DIR__ . '/config.yini');
+echo $result->data->App->name;
+```
+
+The parser uses lenient mode by default. Pass `strict: true` to `load()` or `parse()` to select strict mode. The `parse()` method accepts YINI text directly. Successful results contain the parsed data and any warnings.
+
+See the [PHP parser usage guide &#8599;](https://github.com/YINI-lang/yini-parser-php/blob/v0.1.0/docs/usage.md) for value types, diagnostics, and error handling.
+
+<PageEndingLinks />
+
+</BaseLayout>
