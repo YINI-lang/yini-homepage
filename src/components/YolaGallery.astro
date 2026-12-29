@@ -24,13 +24,23 @@ const illustrations = [
         title: 'Yola — Face Icon',
         src: '/gfx/yini-yola-face-icon.svg',
         alt: 'Illustrated icon of Yola’s face',
+        pngDownloads: [
+            {
+                src: '/gfx/yini-yola-face-icon-64x64x.png',
+                label: 'PNG (64 × 64)',
+            },
+            {
+                src: '/gfx/yini-yola-face-icon-128x128.png',
+                label: 'PNG (128 × 128)',
+            },
+        ],
     },
 ]
 ---
 
 <div class="not-prose my-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
     {
-        illustrations.map(({ title, src, alt }) => (
+        illustrations.map(({ title, src, alt, pngDownloads }) => (
             <section class="flex flex-col rounded border border-slate-200 bg-white p-5 [.dark_&]:border-slate-700 [.dark_&]:bg-slate-900">
                 <h3 class="mb-3 text-lg font-semibold text-slate-900 [.dark_&]:text-slate-100">
                     {title}
@@ -42,14 +52,26 @@ const illustrations = [
                         class="h-full w-full object-contain"
                     />
                 </div>
-                <a
-                    href={src}
-                    download
-                    aria-label={`Download ${title} as SVG`}
-                    class="btn btn-primary mt-auto self-start"
-                >
-                    SVG
-                </a>
+                <div class="mt-auto flex flex-wrap gap-2">
+                    <a
+                        href={src}
+                        download
+                        aria-label={`Download ${title} as SVG`}
+                        class="btn btn-primary"
+                    >
+                        SVG
+                    </a>
+                    {pngDownloads?.map(({ src, label }) => (
+                        <a
+                            href={src}
+                            download
+                            aria-label={`Download ${title} as ${label}`}
+                            class="btn btn-primary whitespace-nowrap"
+                        >
+                            {label}
+                        </a>
+                    ))}
+                </div>
             </section>
         ))
     }
