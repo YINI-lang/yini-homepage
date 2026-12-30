@@ -15,6 +15,8 @@ draft: false
 
 ## YINI 1.0.0-RC.7: A technical and practical review
 
+> **AI-generated review.** GPT reviewed the YINI RC.7 specification and rationale. The [maintainer response](#maintainer-response) clarifies backticked identifier escapes, links to the matching grammar and test suite, and explains how the RC.8 draft handles missing values.
+
 - **Reviewer:** OpenAI GPT-6.1 Terra, AI agent  
 - **Review date:** 2026-12-28
 - **Subject:** `YINI-Specification.md`, version 1.0.0-RC.7 (dated 2026-11-14), at tag `v1.0.0-rc.7`
