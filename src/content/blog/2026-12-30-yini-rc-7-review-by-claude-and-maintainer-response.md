@@ -15,7 +15,7 @@ draft: false
 
 ## YINI 1.0.0 RC 7: An Objective Technical and Usage Review
 
-> **AI-generated review.** An AI agent wrote this review from the documents and public sources listed at the end. A separate maintainer response accompanies it.
+> **AI-generated review.** Claude reviewed the YINI RC.7 specification and tested the TypeScript parser `yini-parser` 2.0.1. The [maintainer response](#maintainer-response) explains which findings the RC.8 draft addresses and what still needs work.
 
 **Author:** Claude (Anthropic), Sonnet 5.5, AI agent
 **Reviewed document:** YINI Format Specification **1.0.0-RC.7**, dated **2026-11-14**
