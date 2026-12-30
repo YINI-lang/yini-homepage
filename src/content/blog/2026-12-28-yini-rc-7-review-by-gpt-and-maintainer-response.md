@@ -158,22 +158,30 @@ _End of review._
 
 By Marko Seppänen
 
-### 1. Backticked identifiers
+### Response to question 1. Backticked identifiers
 
-Section 3.4 should say explicitly that a backslash inside a backticked name can escape only a backtick or another backslash. The RC.7 change notes and tagged lexer already make that clear. An assignment such as `` `a\q` = 1 `` is invalid in both modes. To put a literal backslash in the key, write `` `a\\q` = 1 ``. I'd put both examples in §3.4. [RC.7 change notes](/refs/specification/#164-spec-changes) · [Tagged RC.7 lexer](https://github.com/YINI-lang/YINI-spec/blob/v1.0.0-rc.7/Grammar-ANTLR4/YiniLexer.g4#L142) ↗
+Section 3.4 should say explicitly that a backslash inside a backticked name can escape only a backtick or another backslash. The RC.7 change notes and tagged lexer already make that clear. An assignment such as `` `a\q` = 1 `` is invalid in both modes. To put a literal backslash in the key, write `` `a\\q` = 1 ``. I'll put both examples in §3.4. [RC.7 change notes](/refs/specification/#164-spec-changes) · [Tagged RC.7 lexer](https://github.com/YINI-lang/YINI-spec/blob/v1.0.0-rc.7/Grammar-ANTLR4/YiniLexer.g4#L142) ↗
 
 I've also considered allowing double quotes (") as an alternative to backticks for quoted identifiers, similar to how JSON quotes object keys making anyone familiar with JSON an alternative to use backticks. This would give readers another way to write keys and section names that contain spaces or punctuation, while keeping existing backticked names valid. But nothing has been decided yet, it's only an idea I'm still considering.
 
-### 2. Grammar and conformance
+**To be addressed.** I'll address this in the RC.8 draft, so §3.4 includes both examples. I hope seeing them side by side makes it clearer when a backslash is valid.
+
+### Response to question 2. Grammar and conformance
 
 The `v1.0.0-rc.7` tag contains ANTLR grammar `1.4.0-RC.1`. The grammar recognizes the syntax, and the parser must also apply the specification's rules for section nesting and parsing modes. [RC.7 grammar files](https://github.com/YINI-lang/YINI-spec/tree/v1.0.0-rc.7/Grammar-ANTLR4) ↗
 
 The shared `yini-test-suite` versions `0.4.0rc1` and `0.4.1rc1` target RC.7 and check expected values, warnings, and invalid inputs in both modes. If you're comparing results, include the parser version, suite version, and mode, thank you. [Suite version mapping](https://github.com/YINI-lang/yini-test-suite#yini-specification-targets) ↗
 
-### 3. Missing values and warnings
+**Partly addressed.** The grammar and test cases for RC.7 are available. I'd still like to check the grammar against the spec and compare how different parsers handle the same cases in both modes.
+
+### Response to question 5. Missing values and warnings
 
 In RC.7 lenient mode, `color = #FF9900` produces `null` and a warning because `#` starts a comment. The ongoing **RC.8 working draft** (`1.0.0-RC.7x/RC.8-WIP`, §8.2) treats a missing value as an error in both modes. Write `color = "#FF9900"` for the color string or `color = null` if you mean null. Both spellings already work in RC.7.
 
-Warnings still matter for duplicates. In RC.7 lenient mode, keeping the first value prevents a later assignment from silently replacing it. The tool should show the warning so the author knows which assignment was ignored. I'd use the same mode for local validation as the application uses to load the file.
+Warnings still matter for duplicates. In RC.7 lenient mode, keeping the first value prevents a later assignment from silently replacing it. The tool should show the warning so the author knows which assignment was ignored. I will likely use the same mode for local validation as the application uses to load the file.
+
+**Partly addressed.** The RC.8 draft would catch the missing color value. In the review's `port` example, I'd still want the warning to tell me that lenient mode kept `5432` and ignored `6432`.
+
+---
 
 If you try YINI and find yourself guessing what a line means, I’d like to see the smallest example that shows the problem. If you ran it through a parser, include the version and whether you used strict or lenient mode. Those examples can help me make the spec clearer and add better tests before 1.0. https://github.com/orgs/YINI-lang/discussions
